@@ -20,7 +20,7 @@ public class Storage extends SubsystemBase {
             Constants.StorageConstants.STORAGE_ID,
             Constants.StorageConstants.STORAGE_MOTOR_TYPE);
     storageMotor.setRunMode(Motor.RunMode.VelocityControl);
-    storageMotor.setInverted(true);
+    storageMotor.setInverted(false);
     storageMotor.setZeroPowerBehavior(Motor.ZeroPowerBehavior.BRAKE);
   }
 

@@ -10,22 +10,14 @@
 
 package org.firstinspires.ftc.teamcode.Commands.AutoCommands;
 
-import static com.pedropathing.api.Paths.curve;
 import static com.pedropathing.api.Paths.line;
-import static com.pedropathing.api.Paths.path;
 
 import com.pedropathing.api.PoseFactory;
 import com.pedropathing.follower.Follower;
 import com.pedropathing.math.Pose;
 import com.pedropathing.paths.Path;
-import com.pedropathing.paths.interpolator.Interpolator;
 import com.qualcomm.robotcore.hardware.HardwareMap;
-import com.seattlesolvers.solverslib.command.InstantCommand;
-import com.seattlesolvers.solverslib.command.ParallelRaceGroup;
-import com.seattlesolvers.solverslib.command.RunCommand;
 import com.seattlesolvers.solverslib.command.SequentialCommandGroup;
-import com.seattlesolvers.solverslib.command.WaitCommand;
-import com.seattlesolvers.solverslib.command.WaitUntilCommand;
 import com.seattlesolvers.solverslib.pedroCommand.FollowPathCommand;
 import com.turtletracerlib.TurtleTracerReader;
 import com.turtletracerlib.auto.TurtleAuto;
@@ -45,17 +37,11 @@ public class leaveBaseBackWall extends SequentialCommandGroup {
   // Path chains
   private Path startPointTOmoveAwayFromWall;
 
-  public leaveBaseBackWall(
-    final Follower follower,
-    HardwareMap hw,
-    Telemetry telemetry
-  ) throws IOException {
+  public leaveBaseBackWall(final Follower follower, HardwareMap hw, Telemetry telemetry)
+      throws IOException {
     this.follower = follower;
 
-    TurtleTracerReader pp = new TurtleTracerReader(
-      "leaveBaseBackWall.turt",
-      hw.appContext
-    );
+    TurtleTracerReader pp = new TurtleTracerReader("leaveBaseBackWall.turt", hw.appContext);
 
     // Load poses
     startPoint = pp.get("startPoint");
@@ -69,9 +55,7 @@ public class leaveBaseBackWall extends SequentialCommandGroup {
   }
 
   public void buildPaths() {
-    startPointTOmoveAwayFromWall = line(startPoint, moveAwayFromWall).linear(
-      Math.toRadians(0),
-      Math.toRadians(0)
-    );
+    startPointTOmoveAwayFromWall =
+        line(startPoint, moveAwayFromWall).linear(Math.toRadians(0), Math.toRadians(0));
   }
 }

@@ -48,11 +48,13 @@ public class Outtake extends SubsystemBase {
       outtakeMotor.setVelocity(velocity);
     }
   }*/
+  private int getCyclePosition() {
+    return Math.abs(outtakeMotor.getCurrentPosition() % 28);
+  }
 
   public void setPosition() {
     targetPosition =
-        pidf.calculate(
-            outtakeMotor.getCurrentPosition(), Constants.OuttakeConstants.OUTTAKE_POSITION);
+        pidf.calculate(getCyclePosition(), Constants.OuttakeConstants.OUTTAKE_POSITION);
   }
 
   public boolean atPosition() {
@@ -62,8 +64,7 @@ public class Outtake extends SubsystemBase {
   // rotations measures what direction and how far the outtake paddle
   public boolean isPassed(double rotations) {
     // should move
-    return (outtakeMotor.getCurrentPosition()
-        >= (lastShootPosition + outtakeMotor.getCPR() * rotations));
+    return (getPosition() >= (lastShootPosition + outtakeMotor.getCPR() * rotations));
   }
 
   public int getPosition() {
@@ -71,8 +72,8 @@ public class Outtake extends SubsystemBase {
   }
 
   public void shoot() {
-    lastShootPosition = outtakeMotor.getCurrentPosition();
-    outtakeMotor.setVelocity(MAX_VELOCITY * 0.9);
+    lastShootPosition = getPosition();
+    outtakeMotor.setVelocity(MAX_VELOCITY);
   }
 
   //    public void resetToStartPosition(){
@@ -90,8 +91,9 @@ public class Outtake extends SubsystemBase {
   //    }
   @Override
   public void periodic() {
-    telemetry.addData("outtake position", outtakeMotor.getCurrentPosition());
+    telemetry.addData("outtake position", getPosition());
     telemetry.addData("outtake power", outtakeMotor.get());
+    telemetry.addData("threshold position", lastShootPosition + outtakeMotor.getCPR() * 0.5);
     telemetry.update();
   }
 
