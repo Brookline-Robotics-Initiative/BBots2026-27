@@ -17,6 +17,13 @@ public class Limelight extends SubsystemBase {
     limelight.start();
   }
 
+  public enum Pipeline {
+    BLUE_HIVE_LEFT,
+    BLUE_HIVE_RIGHT,
+    RED_HIVE_LEFT,
+    RED_HIVE_RIGHT
+  }
+
   @Override
   public void periodic() {
     latestResult = limelight.getLatestResult();
@@ -52,6 +59,41 @@ public class Limelight extends SubsystemBase {
 
   public boolean hasTarget() {
     return latestResult != null && latestResult.isValid();
+  }
+
+  public Pipeline getPipeline() {
+    switch (limelight.getStatus().getPipelineIndex()) {
+      case 9:
+        return Pipeline.BLUE_HIVE_LEFT;
+      case 8:
+        return Pipeline.BLUE_HIVE_RIGHT;
+      case 7:
+        return Pipeline.RED_HIVE_LEFT;
+      case 6:
+        return Pipeline.RED_HIVE_RIGHT;
+      default:
+        return Pipeline.BLUE_HIVE_LEFT;
+    }
+  }
+
+  public void switchPipeline(Pipeline pipeline) {
+    int n = 0;
+
+    switch (pipeline) {
+      case BLUE_HIVE_LEFT:
+        n = 9;
+        break;
+      case BLUE_HIVE_RIGHT:
+        n = 8;
+        break;
+      case RED_HIVE_LEFT:
+        n = 7;
+        break;
+      case RED_HIVE_RIGHT:
+        n = 6;
+        break;
+    }
+    limelight.pipelineSwitch(n);
   }
 
   private double getDistanceFromTag(double ta) {

@@ -3,6 +3,8 @@ package org.firstinspires.ftc.teamcode.Subsystems;
 import static org.firstinspires.ftc.teamcode.pedroPathing.Constants.createFollower;
 
 import com.pedropathing.follower.Follower;
+import com.pedropathing.follower.ManualDrive;
+import com.pedropathing.math.Pose;
 import com.qualcomm.hardware.rev.RevHubOrientationOnRobot;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.qualcomm.robotcore.hardware.IMU;
@@ -68,14 +70,9 @@ public class Drivetrain extends SubsystemBase {
                 RevHubOrientationOnRobot.UsbFacingDirection.LEFT));
 
     drive = new MecanumDrive(frontLeftMotor, frontRightMotor, backLeftMotor, backRightMotor);
-    if (gameMode == RobotContainer.gameMode.Auto) {
-      follower = createFollower(hwMap);
-      telemetry.addData("Follower: ", "auto");
-    } else {
-      follower = null;
-      telemetry.addData("Follower: ", gameMode);
-      telemetry.addData("FrontL direction:", frontLeftMotor.getInverted());
-    }
+
+    follower = createFollower(hwMap);
+    telemetry.addData("Follower: ", "auto");
   }
 
   public void resetYaw() {
@@ -128,11 +125,15 @@ public class Drivetrain extends SubsystemBase {
 
   public void driveFieldCentric(final double forward, final double strafe, final double rotate) {
 
-    drive.driveFieldCentric(strafe, forward, rotate, revIMU.getRotation2d().getDegrees(), false);
+    follower.manual(ManualDrive.fieldCentric(forward, strafe, rotate, follower.pose().heading()));
   }
 
   public Follower getFollower() {
     return follower;
+  }
+
+  public Pose getPose() {
+    return follower.pose();
   }
 
   @Override

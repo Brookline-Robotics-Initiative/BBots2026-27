@@ -70,6 +70,11 @@ public class RobotContainer {
     TelemetryCalibrationAuto;
   }
 
+  public enum Hive {
+    GardenHive,
+    ParkHive,
+  }
+
   private AutoMode currentAuto;
 
   public RobotContainer(
@@ -93,12 +98,11 @@ public class RobotContainer {
     //    pinpoint = new PinpointLocalizer(hardwareMap, new PinpointConfig()); FIXME: This isn't
     // being implemented
     drive = new Drivetrain(hardwareMap, telemetry, currentGameMode);
-    autoDrive = new Drivetrain(hardwareMap, telemetry, currentGameMode);
     intake = new Intake(hardwareMap, telemetry);
     outtake = new Outtake(hardwareMap, telemetry);
     storage = new Storage(hardwareMap, telemetry);
     // Register subsystems with scheduler
-    CommandScheduler.getInstance().registerSubsystem(intake, storage, outtake, drive, autoDrive);
+    CommandScheduler.getInstance().registerSubsystem(intake, storage, outtake, drive);
   }
 
   public void configureTeleOp() {
@@ -152,25 +156,25 @@ public class RobotContainer {
         CommandScheduler.getInstance().schedule(new InstantCommand());
       } else if (selectedAutoMode == AutoMode.hive1) {
         CommandScheduler.getInstance()
-            .schedule(new hive1(autoDrive.getFollower(), hardwareMap, telemetry));
+            .schedule(new hive1(drive.getFollower(), hardwareMap, telemetry));
       } else if (selectedAutoMode == AutoMode.leaveBaseBackBlueWall) {
         CommandScheduler.getInstance()
-            .schedule(new leaveBaseBackBlueWall(autoDrive.getFollower(), hardwareMap, telemetry));
+            .schedule(new leaveBaseBackBlueWall(drive.getFollower(), hardwareMap, telemetry));
       } else if (selectedAutoMode == AutoMode.leaveBaseFrontBlueWall) {
         CommandScheduler.getInstance()
-            .schedule(new leaveBaseFrontBlueWall(autoDrive.getFollower(), hardwareMap, telemetry));
+            .schedule(new leaveBaseFrontBlueWall(drive.getFollower(), hardwareMap, telemetry));
       } else if (selectedAutoMode == AutoMode.leaveBase) {
         CommandScheduler.getInstance()
-            .schedule(new leaveBase(autoDrive.getFollower(), hardwareMap, telemetry));
+            .schedule(new leaveBase(drive.getFollower(), hardwareMap, telemetry));
       } else if (selectedAutoMode == AutoMode.leaveBaseFrontWall) {
         CommandScheduler.getInstance()
-            .schedule(new leaveBaseFrontWall(autoDrive.getFollower(), hardwareMap, telemetry));
+            .schedule(new leaveBaseFrontWall(drive.getFollower(), hardwareMap, telemetry));
       } else if (selectedAutoMode == AutoMode.leaveBaseBackWall) {
         CommandScheduler.getInstance()
-            .schedule(new leaveBaseBackWall(autoDrive.getFollower(), hardwareMap, telemetry));
+            .schedule(new leaveBaseBackWall(drive.getFollower(), hardwareMap, telemetry));
       } else if (selectedAutoMode == AutoMode.TelemetryCalibrationAuto) {
         CommandScheduler.getInstance()
-            .schedule(new TelemetryCalibration(autoDrive.getFollower(), hardwareMap, telemetry));
+            .schedule(new TelemetryCalibration(drive.getFollower(), hardwareMap, telemetry));
       }
     } catch (final IOException error) {
       telemetry.addLine("A critical IOException error has occurred. Doing nothing. ");
