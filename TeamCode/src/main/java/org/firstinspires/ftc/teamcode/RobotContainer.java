@@ -21,6 +21,8 @@ import org.firstinspires.ftc.teamcode.Commands.AutoCommands.leaveBaseBlueGarden;
 import org.firstinspires.ftc.teamcode.Commands.AutoCommands.leaveBaseBlueLoad;
 import org.firstinspires.ftc.teamcode.Commands.AutoCommands.leaveBaseRedGarden;
 import org.firstinspires.ftc.teamcode.Commands.AutoCommands.leaveBaseRedLoad;
+import org.firstinspires.ftc.teamcode.Commands.AutoCommands.shootOneBlueGarden;
+import org.firstinspires.ftc.teamcode.Commands.AutoCommands.shootOneRedGarden;
 // import org.firstinspires.ftc.teamcode.Commands.ResetOuttakeCommand;
 import org.firstinspires.ftc.teamcode.Commands.DriveCommand;
 import org.firstinspires.ftc.teamcode.Commands.ExpelBothCommand;
@@ -64,6 +66,8 @@ public class RobotContainer {
     leaveBaseBlueLoad,
     leaveBaseRedGarden,
     leaveBaseRedLoad,
+    shootOneBlueGarden,
+    shootOneRedGarden,
     TelemetryCalibrationAuto;
   }
 
@@ -162,6 +166,12 @@ public class RobotContainer {
       } else if (selectedAutoMode == AutoMode.leaveBaseRedLoad) {
         CommandScheduler.getInstance()
             .schedule(new leaveBaseRedLoad(autoDrive.getFollower(), hardwareMap, telemetry));
+      } else if (selectedAutoMode == AutoMode.shootOneBlueGarden) {
+        CommandScheduler.getInstance()
+            .schedule(new shootOneBlueGarden(autoDrive.getFollower(), hardwareMap, telemetry));
+      } else if (selectedAutoMode == AutoMode.shootOneRedGarden) {
+        CommandScheduler.getInstance()
+            .schedule(new shootOneRedGarden(autoDrive.getFollower(), hardwareMap, telemetry));
       } else if (selectedAutoMode == AutoMode.TelemetryCalibrationAuto) {
         CommandScheduler.getInstance()
             .schedule(new TelemetryCalibration(autoDrive.getFollower(), hardwareMap, telemetry));

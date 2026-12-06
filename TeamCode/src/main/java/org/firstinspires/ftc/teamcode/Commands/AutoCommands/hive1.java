@@ -12,20 +12,14 @@ package org.firstinspires.ftc.teamcode.Commands.AutoCommands;
 
 import static com.pedropathing.api.Paths.curve;
 import static com.pedropathing.api.Paths.line;
-import static com.pedropathing.api.Paths.path;
 
 import com.pedropathing.api.PoseFactory;
 import com.pedropathing.follower.Follower;
 import com.pedropathing.math.Pose;
 import com.pedropathing.paths.Path;
-import com.pedropathing.paths.interpolator.Interpolator;
 import com.qualcomm.robotcore.hardware.HardwareMap;
-import com.seattlesolvers.solverslib.command.InstantCommand;
-import com.seattlesolvers.solverslib.command.ParallelRaceGroup;
-import com.seattlesolvers.solverslib.command.RunCommand;
 import com.seattlesolvers.solverslib.command.SequentialCommandGroup;
 import com.seattlesolvers.solverslib.command.WaitCommand;
-import com.seattlesolvers.solverslib.command.WaitUntilCommand;
 import com.seattlesolvers.solverslib.pedroCommand.FollowPathCommand;
 import java.io.IOException;
 import org.firstinspires.ftc.robotcore.external.Telemetry;
@@ -52,8 +46,7 @@ public class hive1 extends SequentialCommandGroup {
   private Path GardenBackUpTOGardenToShoot;
   private Path GardenToShootTOShootToPark;
 
-  public hive1(final Follower follower, HardwareMap hw, Telemetry telemetry)
-    throws IOException {
+  public hive1(final Follower follower, HardwareMap hw, Telemetry telemetry) throws IOException {
     this.follower = follower;
 
     // Load poses
@@ -71,43 +64,31 @@ public class hive1 extends SequentialCommandGroup {
     buildPaths();
 
     addCommands(
-      new FollowPathCommand(follower, startPointTODriveToShoot),
-      new WaitCommand(4000),
-      new FollowPathCommand(follower, DriveToShootTOIntakeGarden),
-      new WaitCommand(500),
-      new FollowPathCommand(follower, IntakeGardenTOGardenBackUp),
-      new FollowPathCommand(follower, GardenBackUpTOGardenToShoot),
-      new WaitCommand(2000),
-      new FollowPathCommand(follower, GardenToShootTOShootToPark)
-    );
+        new FollowPathCommand(follower, startPointTODriveToShoot),
+        new WaitCommand(4000),
+        new FollowPathCommand(follower, DriveToShootTOIntakeGarden),
+        new WaitCommand(500),
+        new FollowPathCommand(follower, IntakeGardenTOGardenBackUp),
+        new FollowPathCommand(follower, GardenBackUpTOGardenToShoot),
+        new WaitCommand(2000),
+        new FollowPathCommand(follower, GardenToShootTOShootToPark));
   }
 
   public void buildPaths() {
-    startPointTODriveToShoot = line(startPoint, DriveToShoot).linear(
-      Math.toRadians(90),
-      Math.toRadians(90)
-    );
+    startPointTODriveToShoot =
+        line(startPoint, DriveToShoot).linear(Math.toRadians(90), Math.toRadians(90));
 
-    DriveToShootTOIntakeGarden = curve(
-      DriveToShoot,
-      p.of(10.750, 42.373, 0.0),
-      IntakeGarden
-    ).linear(Math.toRadians(-90), Math.toRadians(-90));
+    DriveToShootTOIntakeGarden =
+        curve(DriveToShoot, p.of(10.750, 42.373, 0.0), IntakeGarden)
+            .linear(Math.toRadians(-90), Math.toRadians(-90));
 
-    IntakeGardenTOGardenBackUp = line(IntakeGarden, GardenBackUp).linear(
-      Math.toRadians(-90),
-      Math.toRadians(-90)
-    );
+    IntakeGardenTOGardenBackUp =
+        line(IntakeGarden, GardenBackUp).linear(Math.toRadians(-90), Math.toRadians(-90));
 
-    GardenBackUpTOGardenToShoot = line(GardenBackUp, GardenToShoot).linear(
-      Math.toRadians(-90),
-      Math.toRadians(90)
-    );
+    GardenBackUpTOGardenToShoot =
+        line(GardenBackUp, GardenToShoot).linear(Math.toRadians(-90), Math.toRadians(90));
 
-    GardenToShootTOShootToPark = curve(
-      GardenToShoot,
-      p.of(9.116, 29.427, 0.0),
-      ShootToPark
-    ).tangent();
+    GardenToShootTOShootToPark =
+        curve(GardenToShoot, p.of(9.116, 29.427, 0.0), ShootToPark).tangent();
   }
 }
