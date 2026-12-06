@@ -1,7 +1,7 @@
 /* ============================================================= *
  *                 Turtle Tracer — Auto-Generated                *
  *                                                               *
- *  Version: 2.5.0.                                              *
+ *  Version: 2.7.1.                                              *
  *  Copyright (c) 2026 Matthew Allen                             *
  *                                                               *
  *  THIS FILE IS AUTO-GENERATED — DO NOT EDIT MANUALLY.          *
@@ -22,35 +22,35 @@ import com.seattlesolvers.solverslib.pedroCommand.FollowPathCommand;
 import java.io.IOException;
 import org.firstinspires.ftc.robotcore.external.Telemetry;
 
-public class leaveBaseBackBlueWall extends SequentialCommandGroup {
+public class leaveBaseRedLoad extends SequentialCommandGroup {
 
   private final Follower follower;
   private final PoseFactory p = PoseFactory.degrees();
 
   // Poses
   private Pose startPoint;
-  private Pose moveAwayFromWall;
+  private Pose moveawayfromfrontwallblue;
 
   // Path chains
-  private Path startPointTOmoveAwayFromWall;
+  private Path startPointTOmoveawayfromfrontwallblue;
 
-  public leaveBaseBackBlueWall(final Follower follower, HardwareMap hw, Telemetry telemetry)
+  public leaveBaseRedLoad(final Follower follower, HardwareMap hw, Telemetry telemetry)
       throws IOException {
     this.follower = follower;
 
     // Load poses
-    startPoint = p.of(120.000, 9.500, 0);
-    moveAwayFromWall = p.of(120.000, 20.000, 0);
+    startPoint = p.of(36.000, 134.700, 0);
+    moveawayfromfrontwallblue = p.of(36.000, 113.000, 0);
 
     follower.setPose(startPoint);
 
     buildPaths();
 
-    addCommands(new FollowPathCommand(follower, startPointTOmoveAwayFromWall));
+    addCommands(new FollowPathCommand(follower, startPointTOmoveawayfromfrontwallblue));
   }
 
   public void buildPaths() {
-    startPointTOmoveAwayFromWall =
-        line(startPoint, moveAwayFromWall).linear(Math.toRadians(0), Math.toRadians(0));
+    startPointTOmoveawayfromfrontwallblue =
+        line(startPoint, moveawayfromfrontwallblue).linear(Math.toRadians(0), Math.toRadians(0));
   }
 }

@@ -17,16 +17,16 @@ import org.firstinspires.ftc.robotcore.external.Telemetry;
 import org.firstinspires.ftc.teamcode.Commands.AutoCommands.AutoChooser;
 import org.firstinspires.ftc.teamcode.Commands.AutoCommands.TelemetryCalibration;
 import org.firstinspires.ftc.teamcode.Commands.AutoCommands.hive1;
-import org.firstinspires.ftc.teamcode.Commands.AutoCommands.leaveBase;
-import org.firstinspires.ftc.teamcode.Commands.AutoCommands.leaveBaseBackBlueWall;
-import org.firstinspires.ftc.teamcode.Commands.AutoCommands.leaveBaseBackWall;
-import org.firstinspires.ftc.teamcode.Commands.AutoCommands.leaveBaseFrontBlueWall;
-import org.firstinspires.ftc.teamcode.Commands.AutoCommands.leaveBaseFrontWall;
+import org.firstinspires.ftc.teamcode.Commands.AutoCommands.leaveBaseBlueGarden;
+import org.firstinspires.ftc.teamcode.Commands.AutoCommands.leaveBaseBlueLoad;
+import org.firstinspires.ftc.teamcode.Commands.AutoCommands.leaveBaseRedGarden;
+import org.firstinspires.ftc.teamcode.Commands.AutoCommands.leaveBaseRedLoad;
+import org.firstinspires.ftc.teamcode.Commands.AutoCommands.shootOneBlueGarden;
+import org.firstinspires.ftc.teamcode.Commands.AutoCommands.shootOneRedGarden;
 // import org.firstinspires.ftc.teamcode.Commands.ResetOuttakeCommand;
 import org.firstinspires.ftc.teamcode.Commands.DriveCommand;
 import org.firstinspires.ftc.teamcode.Commands.ExpelBothCommand;
 import org.firstinspires.ftc.teamcode.Commands.IntakeAndStoreCommand;
-import org.firstinspires.ftc.teamcode.Commands.IntakeCommand;
 import org.firstinspires.ftc.teamcode.Commands.OuttakeCommand;
 import org.firstinspires.ftc.teamcode.Commands.ResetOuttakeCommand;
 import org.firstinspires.ftc.teamcode.Subsystems.Drivetrain;
@@ -62,11 +62,12 @@ public class RobotContainer {
     ExampleAuto,
     DoNothingAuto,
     hive1,
-    leaveBase,
-    leaveBaseBackBlueWall,
-    leaveBaseFrontBlueWall,
-    leaveBaseFrontWall,
-    leaveBaseBackWall,
+    leaveBaseBlueGarden,
+    leaveBaseBlueLoad,
+    leaveBaseRedGarden,
+    leaveBaseRedLoad,
+    shootOneBlueGarden,
+    shootOneRedGarden,
     TelemetryCalibrationAuto;
   }
 
@@ -153,21 +154,24 @@ public class RobotContainer {
       } else if (selectedAutoMode == AutoMode.hive1) {
         CommandScheduler.getInstance()
             .schedule(new hive1(autoDrive.getFollower(), hardwareMap, telemetry));
-      } else if (selectedAutoMode == AutoMode.leaveBaseBackBlueWall) {
+      } else if (selectedAutoMode == AutoMode.leaveBaseBlueGarden) {
         CommandScheduler.getInstance()
-            .schedule(new leaveBaseBackBlueWall(autoDrive.getFollower(), hardwareMap, telemetry));
-      } else if (selectedAutoMode == AutoMode.leaveBaseFrontBlueWall) {
+            .schedule(new leaveBaseBlueGarden(autoDrive.getFollower(), hardwareMap, telemetry));
+      } else if (selectedAutoMode == AutoMode.leaveBaseBlueLoad) {
         CommandScheduler.getInstance()
-            .schedule(new leaveBaseFrontBlueWall(autoDrive.getFollower(), hardwareMap, telemetry));
-      } else if (selectedAutoMode == AutoMode.leaveBase) {
+            .schedule(new leaveBaseBlueLoad(autoDrive.getFollower(), hardwareMap, telemetry));
+      } else if (selectedAutoMode == AutoMode.leaveBaseRedGarden) {
         CommandScheduler.getInstance()
-            .schedule(new leaveBase(autoDrive.getFollower(), hardwareMap, telemetry));
-      } else if (selectedAutoMode == AutoMode.leaveBaseFrontWall) {
+            .schedule(new leaveBaseRedGarden(autoDrive.getFollower(), hardwareMap, telemetry));
+      } else if (selectedAutoMode == AutoMode.leaveBaseRedLoad) {
         CommandScheduler.getInstance()
-            .schedule(new leaveBaseFrontWall(autoDrive.getFollower(), hardwareMap, telemetry));
-      } else if (selectedAutoMode == AutoMode.leaveBaseBackWall) {
+            .schedule(new leaveBaseRedLoad(autoDrive.getFollower(), hardwareMap, telemetry));
+      } else if (selectedAutoMode == AutoMode.shootOneBlueGarden) {
         CommandScheduler.getInstance()
-            .schedule(new leaveBaseBackWall(autoDrive.getFollower(), hardwareMap, telemetry));
+            .schedule(new shootOneBlueGarden(autoDrive.getFollower(), hardwareMap, telemetry));
+      } else if (selectedAutoMode == AutoMode.shootOneRedGarden) {
+        CommandScheduler.getInstance()
+            .schedule(new shootOneRedGarden(autoDrive.getFollower(), hardwareMap, telemetry));
       } else if (selectedAutoMode == AutoMode.TelemetryCalibrationAuto) {
         CommandScheduler.getInstance()
             .schedule(new TelemetryCalibration(autoDrive.getFollower(), hardwareMap, telemetry));
@@ -186,10 +190,22 @@ public class RobotContainer {
     // NamedCommands.registerCommand(
     // "IntakeOn", new InstantCommand(() -> intake.intake()), "Turn intake on (intake mode)");
     NamedCommands.registerCommand(
-        "IntakeCommand", () -> CommandScheduler.getInstance().schedule(new IntakeCommand(intake)));
-    // NamedCommands.registerCommand(
-    // "OuttakeCommand",
-    // () -> CommandScheduler.getInstance().schedule(new OuttakeCommand(outtake)));
+        "IntakeAndStoreCommand",
+        () -> CommandScheduler.getInstance().schedule(new IntakeAndStoreCommand(intake, storage)));
+    NamedCommands.registerCommand(
+        "OuttakeCommand",
+        () -> CommandScheduler.getInstance().schedule(new OuttakeCommand(outtake)));
+    NamedCommands.registerCommand(
+        "StopIntake",
+        () ->
+            CommandScheduler.getInstance()
+                .schedule(
+                    new ParallelCommandGroup(
+                        new InstantCommand(() -> intake.stop(), intake),
+                        new InstantCommand(() -> storage.stop(), storage))));
+    NamedCommands.registerCommand(
+        "StopOuttake",
+        () -> CommandScheduler.getInstance().schedule(new InstantCommand(outtake::stop, outtake)));
     NamedCommands.listAllCommands(telemetry);
   }
 

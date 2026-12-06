@@ -1,0 +1,182 @@
+{
+  "version": "2.7.1",
+  "header": {
+    "info": "Created with Turtle Tracer",
+    "copyright": "Copyright 2026 Matthew Allen. Licensed under the Modified Apache License, Version 2.0.",
+    "link": "https://github.com/Mallen220/TurtleTracer"
+  },
+  "startPoint": {
+    "x": 60,
+    "y": 9.601645123384262,
+    "heading": "linear",
+    "locked": false,
+    "startDeg": 90,
+    "endDeg": 90
+  },
+  "lines": [
+    {
+      "id": "line-mvbfybmy-6aay80",
+      "name": "ShootPosition (1)",
+      "endPoint": {
+        "x": 60,
+        "y": 25.31273275972776,
+        "heading": "linear",
+        "startDeg": 90,
+        "endDeg": 90
+      },
+      "controlPoints": [],
+      "color": "#8CD6B8",
+      "eventMarkers": [],
+      "locked": false,
+      "waitBeforeMs": 0,
+      "waitAfterMs": 0,
+      "waitBeforeName": "",
+      "waitAfterName": "",
+      "hidden": false,
+      "_linkedName": "ShootPosition"
+    },
+    {
+      "id": "mx2jt1tj-w8wktn",
+      "name": "Garden",
+      "endPoint": {
+        "x": 14.494227558751767,
+        "y": 11.905772441248246,
+        "heading": "linear",
+        "startDeg": 90,
+        "endDeg": -90,
+        "targetX": 36.40220880955439,
+        "targetY": 1.9601900603570037,
+        "segments": [
+          {
+            "tStart": 0,
+            "tEnd": 1,
+            "heading": "tangential",
+            "reverse": false
+          }
+        ],
+        "reverse": false
+      },
+      "controlPoints": [
+        {
+          "x": 15.65,
+          "y": 50.61307307050212
+        }
+      ],
+      "color": "#88B8D6",
+      "eventMarkers": [],
+      "waitBeforeMs": 0,
+      "waitAfterMs": 0,
+      "waitBeforeName": "",
+      "waitAfterName": ""
+    },
+    {
+      "id": "mx2k0wws-k7zn1h",
+      "name": "ShootPosition (2)",
+      "endPoint": {
+        "x": 60,
+        "y": 25.31273275972776,
+        "heading": "linear",
+        "degrees": 270,
+        "targetX": 18.603313214331575,
+        "targetY": 89.7988955952228,
+        "startDeg": 90,
+        "endDeg": 90
+      },
+      "controlPoints": [
+        {
+          "x": 36.85450109156286,
+          "y": 9.601645123384262
+        }
+      ],
+      "color": "#8B67BA",
+      "eventMarkers": [],
+      "waitBeforeMs": 0,
+      "waitAfterMs": 0,
+      "waitBeforeName": "",
+      "waitAfterName": "",
+      "_linkedName": "ShootPosition"
+    }
+  ],
+  "sequence": [
+    {
+      "kind": "path",
+      "lineId": "line-mvbfybmy-6aay80"
+    },
+    {
+      "kind": "wait",
+      "id": "mvbgdo7h-2mtag6",
+      "name": "ShootWait",
+      "durationMs": 2000,
+      "locked": false
+    },
+    {
+      "kind": "path",
+      "lineId": "mx2jt1tj-w8wktn"
+    },
+    {
+      "kind": "wait",
+      "id": "mx2k0qba-ejwx3m",
+      "name": "IntakeWait",
+      "durationMs": 2000,
+      "locked": false,
+      "eventMarkers": []
+    },
+    {
+      "kind": "path",
+      "lineId": "mx2k0wws-k7zn1h"
+    }
+  ],
+  "shapes": [
+    {
+      "id": "biobuzz-hive-red",
+      "name": "HiveRedSide",
+      "vertices": [
+        {
+          "x": 46.5,
+          "y": 92
+        },
+        {
+          "x": 46.5,
+          "y": 52
+        },
+        {
+          "x": 49,
+          "y": 52
+        },
+        {
+          "x": 49,
+          "y": 92
+        }
+      ],
+      "color": "#3f3f3f",
+      "fillColor": "#fca5a5",
+      "type": "obstacle"
+    },
+    {
+      "id": "biobuzz-hive-blue",
+      "name": "HiveBlueSide",
+      "vertices": [
+        {
+          "x": 95,
+          "y": 92
+        },
+        {
+          "x": 95,
+          "y": 52
+        },
+        {
+          "x": 97.5,
+          "y": 52
+        },
+        {
+          "x": 97.5,
+          "y": 92
+        }
+      ],
+      "color": "#3f3f3f",
+      "fillColor": "#fca5a5",
+      "type": "obstacle"
+    }
+  ],
+  "extraData": {}
+}
