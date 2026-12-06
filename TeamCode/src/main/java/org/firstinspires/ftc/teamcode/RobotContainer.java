@@ -25,7 +25,6 @@ import org.firstinspires.ftc.teamcode.Commands.AutoCommands.leaveBaseRedLoad;
 import org.firstinspires.ftc.teamcode.Commands.DriveCommand;
 import org.firstinspires.ftc.teamcode.Commands.ExpelBothCommand;
 import org.firstinspires.ftc.teamcode.Commands.IntakeAndStoreCommand;
-import org.firstinspires.ftc.teamcode.Commands.IntakeCommand;
 import org.firstinspires.ftc.teamcode.Commands.OuttakeCommand;
 import org.firstinspires.ftc.teamcode.Commands.ResetOuttakeCommand;
 import org.firstinspires.ftc.teamcode.Subsystems.Drivetrain;
@@ -181,10 +180,22 @@ public class RobotContainer {
     // NamedCommands.registerCommand(
     // "IntakeOn", new InstantCommand(() -> intake.intake()), "Turn intake on (intake mode)");
     NamedCommands.registerCommand(
-        "IntakeCommand", () -> CommandScheduler.getInstance().schedule(new IntakeCommand(intake)));
-    // NamedCommands.registerCommand(
-    // "OuttakeCommand",
-    // () -> CommandScheduler.getInstance().schedule(new OuttakeCommand(outtake)));
+        "IntakeAndStoreCommand",
+        () -> CommandScheduler.getInstance().schedule(new IntakeAndStoreCommand(intake, storage)));
+    NamedCommands.registerCommand(
+        "OuttakeCommand",
+        () -> CommandScheduler.getInstance().schedule(new OuttakeCommand(outtake)));
+    NamedCommands.registerCommand(
+        "StopIntake",
+        () ->
+            CommandScheduler.getInstance()
+                .schedule(
+                    new ParallelCommandGroup(
+                        new InstantCommand(() -> intake.stop(), intake),
+                        new InstantCommand(() -> storage.stop(), storage))));
+    NamedCommands.registerCommand(
+        "StopOuttake",
+        () -> CommandScheduler.getInstance().schedule(new InstantCommand(outtake::stop, outtake)));
     NamedCommands.listAllCommands(telemetry);
   }
 

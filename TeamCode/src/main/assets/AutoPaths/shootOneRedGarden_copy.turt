@@ -1,28 +1,28 @@
 {
-  "version": "2.5.0",
+  "version": "2.7.1",
   "header": {
     "info": "Created with Turtle Tracer",
     "copyright": "Copyright 2026 Matthew Allen. Licensed under the Modified Apache License, Version 2.0.",
     "link": "https://github.com/Mallen220/TurtleTracer"
   },
   "startPoint": {
-    "x": 53.758828817259534,
-    "y": 9.974958263772933,
+    "x": 87.3962313832686,
+    "y": 134.02576409400282,
     "heading": "linear",
     "locked": false,
-    "startDeg": 90,
-    "endDeg": 90
+    "startDeg": 180,
+    "endDeg": 180
   },
   "lines": [
     {
       "id": "line-mvlkoyt9-l6d38v",
       "name": "DriveToShoot",
       "endPoint": {
-        "x": 60,
-        "y": 40.2561962244767,
+        "x": 87.3962313832686,
+        "y": 121.35818369983153,
         "heading": "linear",
-        "startDeg": 90,
-        "endDeg": 90
+        "startDeg": 180,
+        "endDeg": 180
       },
       "controlPoints": [],
       "color": "#8CD6B8",
@@ -39,6 +39,55 @@
     {
       "kind": "path",
       "lineId": "line-mvlkoyt9-l6d38v"
+    },
+    {
+      "kind": "rotate",
+      "id": "mxcghcct-hxqn37",
+      "name": "HiveRotate",
+      "degrees": -90,
+      "locked": false,
+      "eventMarkers": []
+    },
+    {
+      "kind": "wait",
+      "id": "mxcgie8p-i6nfju",
+      "name": "OuttakeWait",
+      "durationMs": 2000,
+      "locked": false,
+      "eventMarkers": [
+        {
+          "id": "event-mxcgoy7c-p47ihh",
+          "name": "OuttakeCommand",
+          "type": "parametric",
+          "position": 0.020000000000000018,
+          "time": 3461,
+          "endTime": 3461,
+          "poseX": 63.61,
+          "poseY": 20.86,
+          "poseHeading": 0,
+          "waitId": "mxcgie8p-i6nfju"
+        },
+        {
+          "id": "event-mxcgqhzt-sy2zlm",
+          "name": "StopOuttake",
+          "type": "parametric",
+          "position": 0.5,
+          "time": 3461,
+          "endTime": 3461,
+          "poseX": 63.61,
+          "poseY": 20.86,
+          "poseHeading": 0,
+          "waitId": "mxcgie8p-i6nfju"
+        }
+      ]
+    },
+    {
+      "kind": "rotate",
+      "id": "mxcgyq0j-b6tjga",
+      "name": "RotateToForward",
+      "degrees": 180,
+      "locked": false,
+      "eventMarkers": []
     }
   ],
   "shapes": [
