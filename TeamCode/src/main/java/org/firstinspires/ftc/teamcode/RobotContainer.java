@@ -17,11 +17,10 @@ import org.firstinspires.ftc.robotcore.external.Telemetry;
 import org.firstinspires.ftc.teamcode.Commands.AutoCommands.AutoChooser;
 import org.firstinspires.ftc.teamcode.Commands.AutoCommands.TelemetryCalibration;
 import org.firstinspires.ftc.teamcode.Commands.AutoCommands.hive1;
-import org.firstinspires.ftc.teamcode.Commands.AutoCommands.leaveBase;
-import org.firstinspires.ftc.teamcode.Commands.AutoCommands.leaveBaseBackBlueWall;
-import org.firstinspires.ftc.teamcode.Commands.AutoCommands.leaveBaseBackWall;
-import org.firstinspires.ftc.teamcode.Commands.AutoCommands.leaveBaseFrontBlueWall;
-import org.firstinspires.ftc.teamcode.Commands.AutoCommands.leaveBaseFrontWall;
+import org.firstinspires.ftc.teamcode.Commands.AutoCommands.leaveBaseBlueGarden;
+import org.firstinspires.ftc.teamcode.Commands.AutoCommands.leaveBaseBlueLoad;
+import org.firstinspires.ftc.teamcode.Commands.AutoCommands.leaveBaseRedGarden;
+import org.firstinspires.ftc.teamcode.Commands.AutoCommands.leaveBaseRedLoad;
 // import org.firstinspires.ftc.teamcode.Commands.ResetOuttakeCommand;
 import org.firstinspires.ftc.teamcode.Commands.DriveCommand;
 import org.firstinspires.ftc.teamcode.Commands.ExpelBothCommand;
@@ -62,11 +61,10 @@ public class RobotContainer {
     ExampleAuto,
     DoNothingAuto,
     hive1,
-    leaveBase,
-    leaveBaseBackBlueWall,
-    leaveBaseFrontBlueWall,
-    leaveBaseFrontWall,
-    leaveBaseBackWall,
+    leaveBaseBlueGarden,
+    leaveBaseBlueLoad,
+    leaveBaseRedGarden,
+    leaveBaseRedLoad,
     TelemetryCalibrationAuto;
   }
 
@@ -153,21 +151,18 @@ public class RobotContainer {
       } else if (selectedAutoMode == AutoMode.hive1) {
         CommandScheduler.getInstance()
             .schedule(new hive1(autoDrive.getFollower(), hardwareMap, telemetry));
-      } else if (selectedAutoMode == AutoMode.leaveBaseBackBlueWall) {
+      } else if (selectedAutoMode == AutoMode.leaveBaseBlueGarden) {
         CommandScheduler.getInstance()
-            .schedule(new leaveBaseBackBlueWall(autoDrive.getFollower(), hardwareMap, telemetry));
-      } else if (selectedAutoMode == AutoMode.leaveBaseFrontBlueWall) {
+            .schedule(new leaveBaseBlueGarden(autoDrive.getFollower(), hardwareMap, telemetry));
+      } else if (selectedAutoMode == AutoMode.leaveBaseBlueLoad) {
         CommandScheduler.getInstance()
-            .schedule(new leaveBaseFrontBlueWall(autoDrive.getFollower(), hardwareMap, telemetry));
-      } else if (selectedAutoMode == AutoMode.leaveBase) {
+            .schedule(new leaveBaseBlueLoad(autoDrive.getFollower(), hardwareMap, telemetry));
+      } else if (selectedAutoMode == AutoMode.leaveBaseRedGarden) {
         CommandScheduler.getInstance()
-            .schedule(new leaveBase(autoDrive.getFollower(), hardwareMap, telemetry));
-      } else if (selectedAutoMode == AutoMode.leaveBaseFrontWall) {
+            .schedule(new leaveBaseRedGarden(autoDrive.getFollower(), hardwareMap, telemetry));
+      } else if (selectedAutoMode == AutoMode.leaveBaseRedLoad) {
         CommandScheduler.getInstance()
-            .schedule(new leaveBaseFrontWall(autoDrive.getFollower(), hardwareMap, telemetry));
-      } else if (selectedAutoMode == AutoMode.leaveBaseBackWall) {
-        CommandScheduler.getInstance()
-            .schedule(new leaveBaseBackWall(autoDrive.getFollower(), hardwareMap, telemetry));
+            .schedule(new leaveBaseRedLoad(autoDrive.getFollower(), hardwareMap, telemetry));
       } else if (selectedAutoMode == AutoMode.TelemetryCalibrationAuto) {
         CommandScheduler.getInstance()
             .schedule(new TelemetryCalibration(autoDrive.getFollower(), hardwareMap, telemetry));

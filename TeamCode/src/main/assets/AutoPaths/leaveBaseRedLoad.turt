@@ -1,5 +1,5 @@
 {
-  "version": "2.7.0",
+  "version": "2.7.1",
   "header": {
     "info": "Created with Turtle Tracer",
     "copyright": "Copyright 2026 Matthew Allen. Licensed under the Modified Apache License, Version 2.0.",
@@ -7,7 +7,7 @@
   },
   "startPoint": {
     "x": 36,
-    "y": 9.5,
+    "y": 134.7,
     "heading": "linear",
     "locked": false,
     "startDeg": 0,
@@ -16,10 +16,10 @@
   "lines": [
     {
       "id": "line-mw5nipeg-ottfw2",
-      "name": "moveAwayFromWall",
+      "name": "move away from front wall blue",
       "endPoint": {
         "x": 36,
-        "y": 20,
+        "y": 113,
         "heading": "linear",
         "startDeg": 0,
         "endDeg": 0
