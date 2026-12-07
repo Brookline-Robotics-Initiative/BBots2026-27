@@ -142,6 +142,8 @@ public class RobotContainer {
     new GamepadButton(gamepad2, GamepadKeys.Button.B).whenPressed(new ResetOuttakeCommand(outtake));
     new GamepadButton(gamepad2, GamepadKeys.Button.X)
         .whenPressed(new InstantCommand(outtake::stop, outtake));
+    new GamepadButton(gamepad2, GamepadKeys.Button.START)
+        .whenPressed(new InstantCommand(() -> drive.resetYaw()));
   }
 
   public void scheduleAutoCommands(final AutoMode selectedAutoMode) {
