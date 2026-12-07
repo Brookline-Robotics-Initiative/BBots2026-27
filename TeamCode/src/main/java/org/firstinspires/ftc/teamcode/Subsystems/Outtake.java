@@ -38,7 +38,7 @@ public class Outtake extends SubsystemBase {
     // runs with pid and tuning is manual
     // outtakeMotor.setZeroPowerBehavior(ZeroPowerBehavior.BRAKE);
     // outtakeMotor.setBuffer(0.8); // will get higher later
-    pidf = new PIDFController(0.005, 0.0, 0.0025, 0.00036); // TUNE
+    pidf = new PIDFController(0.005, 0.0, 0.0025, 0.1036); // TUNE
     lastShootPosition = outtakeMotor.getCurrentPosition();
     outtakeMotor.setInverted(true);
   }
@@ -91,10 +91,10 @@ public class Outtake extends SubsystemBase {
   //    }
   @Override
   public void periodic() {
-    telemetry.addData("outtake position", getPosition());
-    telemetry.addData("outtake power", outtakeMotor.get());
-    telemetry.addData("threshold position", lastShootPosition + outtakeMotor.getCPR() * 0.5);
-    telemetry.update();
+    // telemetry.addData("outtake position", getPosition());
+    // telemetry.addData("outtake power", outtakeMotor.get());
+    // telemetry.addData("threshold position", lastShootPosition + outtakeMotor.getCPR() * 0.5);
+    // telemetry.update();
   }
 
   public void stop() {

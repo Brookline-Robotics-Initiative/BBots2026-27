@@ -19,14 +19,14 @@ public class OuttakeCommand extends CommandBase {
 
   @Override
   public void execute() {
-    if (outtake.isPassed(20)) {
+    if (outtake.isPassed(30)) {
       outtake.stop();
     }
   }
 
   @Override
   public boolean isFinished() {
-    return outtake.isPassed(21);
+    return outtake.isPassed(35);
   }
 
   @Override
