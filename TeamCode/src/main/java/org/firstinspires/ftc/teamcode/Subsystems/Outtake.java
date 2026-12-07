@@ -38,7 +38,7 @@ public class Outtake extends SubsystemBase {
     // runs with pid and tuning is manual
     // outtakeMotor.setZeroPowerBehavior(ZeroPowerBehavior.BRAKE);
     // outtakeMotor.setBuffer(0.8); // will get higher later
-    pidf = new PIDFController(0.005, 0.0, 0.0025, 0.1036); // TUNE
+    pidf = new PIDFController(0.105, 0.0, 0.0025, 0.1036); // TUNE
     lastShootPosition = outtakeMotor.getCurrentPosition();
     outtakeMotor.setInverted(true);
   }

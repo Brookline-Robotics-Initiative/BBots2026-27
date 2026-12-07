@@ -1,3 +1,5 @@
+package org.firstinspires.ftc.teamcode.Commands;
+
 import com.seattlesolvers.solverslib.command.CommandBase;
 import org.firstinspires.ftc.teamcode.Subsystems.Outtake;
 
@@ -11,7 +13,18 @@ public class MaintainOuttakeCommand extends CommandBase {
   }
 
   @Override
+  public void initialize() {}
+
+  @Override
   public void execute() {
     outtake.setPosition();
   }
+
+  @Override
+  public boolean isFinished() {
+    return false;
+  }
+
+  @Override
+  public void end(boolean interrupted) {}
 }
