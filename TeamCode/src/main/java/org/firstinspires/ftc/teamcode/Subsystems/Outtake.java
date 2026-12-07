@@ -7,6 +7,7 @@ import com.seattlesolvers.solverslib.hardware.motors.Motor;
 import com.seattlesolvers.solverslib.hardware.motors.MotorEx;
 import org.firstinspires.ftc.robotcore.external.Telemetry;
 import org.firstinspires.ftc.teamcode.Constants;
+import org.firstinspires.ftc.teamcode.Utils.Utils;
 
 public class Outtake extends SubsystemBase {
   private final MotorEx outtakeMotor;
@@ -15,10 +16,12 @@ public class Outtake extends SubsystemBase {
   private final double MIN_VELOCITY = 1;
   private final int RESET_POSITION = Constants.OuttakeConstants.OUTTAKE_START_POSITION;
   private int lastShootPosition = 0;
-  private final double tolerance = 10; // TUNE
+  private final double tolerance = 1; // TUNE
+  private final double kP = 0.25;
+  private final double kI = 0.1;
+  private final double kD = 0.0025;
+  private final double kF = 0;
   // private boolean isMovingToTarget = false;
-
-  private double targetPosition = 0;
 
   public Telemetry telemetry;
 
@@ -38,9 +41,9 @@ public class Outtake extends SubsystemBase {
     // runs with pid and tuning is manual
     // outtakeMotor.setZeroPowerBehavior(ZeroPowerBehavior.BRAKE);
     // outtakeMotor.setBuffer(0.8); // will get higher later
-    pidf = new PIDFController(0.105, 0.0, 0.0025, 0.1036); // TUNE
+    pidf = new PIDFController(kP, kI, 0, 0); // TUNE
     lastShootPosition = outtakeMotor.getCurrentPosition();
-    outtakeMotor.setInverted(true);
+    // outtakeMotor.setInverted(true);
   }
 
   /*public void setVelocity(final double velocity) {
@@ -52,14 +55,31 @@ public class Outtake extends SubsystemBase {
     return Math.abs(outtakeMotor.getCurrentPosition() % 28);
   }
 
+  private int getCycleError() {
+    int cpr = (int) outtakeMotor.getCPR();
+    int k = Constants.OuttakeConstants.OUTTAKE_START_POSITION - getPosition();
+    return Math.floorMod(k + cpr / 2, cpr) - cpr / 2;
+  }
+
   public void setPosition() {
-    targetPosition =
-        pidf.calculate(getCyclePosition(), Constants.OuttakeConstants.OUTTAKE_POSITION);
-    outtakeMotor.set(targetPosition);
+    int error = getCycleError();
+    double power = pidf.calculate(-error, 0) - kD * outtakeMotor.getVelocity();
+    if (!isAtTarget(error)) {
+      power += kF * Math.signum(error);
+    }
+    outtakeMotor.set(Utils.clamp(power, -1, 1));
+  }
+
+  public void resetPid() {
+    pidf.reset();
+  }
+
+  private boolean isAtTarget(int error) {
+    return Utils.isWithinTolerance(0, error, tolerance);
   }
 
   public boolean atPosition() {
-    return outtakeMotor.atTargetPosition();
+    return isAtTarget(getCycleError());
   }
 
   // rotations measures what direction and how far the outtake paddle
@@ -77,25 +97,13 @@ public class Outtake extends SubsystemBase {
     outtakeMotor.setVelocity(MAX_VELOCITY);
   }
 
-  //    public void resetToStartPosition(){
-  //        //FIXME Matthew is worried we are doing math that doesn't make sense to do
-  //        int currentPos = (int)(outtakeMotor.getCurrentPosition()/(encoder.getRevolutions() *
-  // outtakeMotor.getCPR()));
-  //
-  //
-  //        //FIXME I don't feel that confident in the PID controller stuff so please check over
-  //        while (!pidf.atSetPoint()) {
-  //            double output = pidf.calculate(currentPos, RESET_POSITION);
-  //            outtakeMotor.setVelocity(output);
-  //        }
-  //        outtakeMotor.stopMotor();
-  //    }
   @Override
   public void periodic() {
-    // telemetry.addData("outtake position", getPosition());
-    // telemetry.addData("outtake power", outtakeMotor.get());
-    // telemetry.addData("threshold position", lastShootPosition + outtakeMotor.getCPR() * 0.5);
-    // telemetry.update();
+    telemetry.addData("outtake position", getPosition());
+    telemetry.addData("outtake error", getCycleError());
+    telemetry.addData("outtake power", outtakeMotor.get());
+    telemetry.addData("at position", atPosition());
+    telemetry.update();
   }
 
   public void stop() {

@@ -39,7 +39,7 @@ public class Constants {
         OUTTAKE_RPM * OUTTAKE_TICKS_PER_REV / 60; // 2800 ticks/s
 
     public static final double OUTTAKE_SPEED = 3000; // TODO!!!
-    public static final int OUTTAKE_START_POSITION = 0; // TODO!!!
+    public static final int OUTTAKE_START_POSITION = 4; // TODO!!!
   }
 
   public static class StorageConstants {

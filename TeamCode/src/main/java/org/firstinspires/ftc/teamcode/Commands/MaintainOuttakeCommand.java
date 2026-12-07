@@ -13,7 +13,9 @@ public class MaintainOuttakeCommand extends CommandBase {
   }
 
   @Override
-  public void initialize() {}
+  public void initialize() {
+    outtake.resetPid();
+  }
 
   @Override
   public void execute() {
