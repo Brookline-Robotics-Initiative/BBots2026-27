@@ -55,6 +55,7 @@ public class Outtake extends SubsystemBase {
   public void setPosition() {
     targetPosition =
         pidf.calculate(getCyclePosition(), Constants.OuttakeConstants.OUTTAKE_POSITION);
+    outtakeMotor.set(targetPosition);
   }
 
   public boolean atPosition() {
