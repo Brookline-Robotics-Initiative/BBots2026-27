@@ -10,7 +10,7 @@
     "y": 134.53488965125024,
     "heading": "linear",
     "locked": false,
-    "startDeg": 180,
+    "startDeg": -90,
     "endDeg": 180
   },
   "lines": [
@@ -19,10 +19,10 @@
       "name": "move away from front wall blue",
       "endPoint": {
         "x": 110.97198627749547,
-        "y": 116.79753802124421,
+        "y": 40.054247922361455,
         "heading": "linear",
-        "startDeg": 180,
-        "endDeg": 180
+        "startDeg": -90,
+        "endDeg": -90
       },
       "controlPoints": [],
       "color": "#8CD6B8",
@@ -33,12 +33,41 @@
       "waitBeforeName": "",
       "waitAfterName": "",
       "hidden": false
+    },
+    {
+      "id": "mxdsgbj9-6b9jyi",
+      "name": "Park",
+      "endPoint": {
+        "x": 129.27096442789264,
+        "y": 40.054247922361455,
+        "heading": "linear",
+        "startDeg": 180,
+        "endDeg": 180
+      },
+      "controlPoints": [],
+      "color": "#765D55",
+      "eventMarkers": [],
+      "waitBeforeMs": 0,
+      "waitAfterMs": 0,
+      "waitBeforeName": "",
+      "waitAfterName": ""
     }
   ],
   "sequence": [
     {
       "kind": "path",
       "lineId": "line-mw5nipeg-ottfw2"
+    },
+    {
+      "kind": "rotate",
+      "id": "mxdsgg2o-l3mqy1",
+      "name": "",
+      "degrees": 180,
+      "locked": false
+    },
+    {
+      "kind": "path",
+      "lineId": "mxdsgbj9-6b9jyi"
     }
   ],
   "shapes": [

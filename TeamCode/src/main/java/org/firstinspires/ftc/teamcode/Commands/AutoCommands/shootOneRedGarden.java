@@ -44,9 +44,15 @@ public class shootOneRedGarden extends SequentialCommandGroup {
   // Poses
   private Pose startPoint;
   private Pose DriveToShoot;
+  private Pose MoveLeft;
+  private Pose Forward;
+  private Pose Park;
 
   // Path chains
   private Path startPointTODriveToShoot;
+  private Path DriveToShootTOMoveLeft;
+  private Path MoveLeftTOForward;
+  private Path ForwardTOPark;
 
   public shootOneRedGarden(
     final Follower follower,
@@ -69,6 +75,9 @@ public class shootOneRedGarden extends SequentialCommandGroup {
     // Load poses
     startPoint = pp.get("startPoint");
     DriveToShoot = pp.get("DriveToShoot");
+    MoveLeft = pp.get("MoveLeft");
+    Forward = pp.get("Forward");
+    Park = pp.get("Park");
 
     follower.setPose(startPoint);
 
@@ -76,16 +85,6 @@ public class shootOneRedGarden extends SequentialCommandGroup {
 
     addCommands(
       new FollowPathCommand(follower, startPointTODriveToShoot),
-      new InstantCommand(() -> {
-        follower.hold(follower.pose().withHeading(1.571));
-        follower.algorithm().reset();
-      }),
-      new WaitUntilCommand(
-        () ->
-          Math.abs(
-            com.pedropathing.utils.Angle.error(follower.pose().heading(), 1.571)
-          ) < 0.01
-      ),
       new ParallelRaceGroup(
         new WaitCommand(2000),
         new SequentialCommandGroup(
@@ -102,6 +101,8 @@ public class shootOneRedGarden extends SequentialCommandGroup {
           new WaitCommand(1000)
         )
       ),
+      new FollowPathCommand(follower, DriveToShootTOMoveLeft),
+      new FollowPathCommand(follower, MoveLeftTOForward),
       new InstantCommand(() -> {
         follower.hold(follower.pose().withHeading(0.000));
         follower.algorithm().reset();
@@ -111,12 +112,28 @@ public class shootOneRedGarden extends SequentialCommandGroup {
           Math.abs(
             com.pedropathing.utils.Angle.error(follower.pose().heading(), 0.000)
           ) < 0.01
-      )
+      ),
+      new FollowPathCommand(follower, ForwardTOPark)
     );
   }
 
   public void buildPaths() {
     startPointTODriveToShoot = line(startPoint, DriveToShoot).linear(
+      Math.toRadians(90),
+      Math.toRadians(90)
+    );
+
+    DriveToShootTOMoveLeft = line(DriveToShoot, MoveLeft).linear(
+      Math.toRadians(0),
+      Math.toRadians(0)
+    );
+
+    MoveLeftTOForward = line(MoveLeft, Forward).linear(
+      Math.toRadians(0),
+      Math.toRadians(0)
+    );
+
+    ForwardTOPark = line(Forward, Park).linear(
       Math.toRadians(0),
       Math.toRadians(0)
     );

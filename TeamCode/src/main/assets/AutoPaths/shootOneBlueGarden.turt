@@ -10,7 +10,7 @@
     "y": 134.02576409400282,
     "heading": "linear",
     "locked": false,
-    "startDeg": 180,
+    "startDeg": -90,
     "endDeg": 180
   },
   "lines": [
@@ -21,8 +21,8 @@
         "x": 87.3962313832686,
         "y": 121.35818369983153,
         "heading": "linear",
-        "startDeg": 180,
-        "endDeg": 180
+        "startDeg": -90,
+        "endDeg": -90
       },
       "controlPoints": [],
       "color": "#8CD6B8",
@@ -33,20 +33,54 @@
       "waitBeforeName": "",
       "waitAfterName": "",
       "hidden": false
+    },
+    {
+      "id": "line-mxds76hd-cim0r9",
+      "name": "Left",
+      "endPoint": {
+        "x": 112.34108128932836,
+        "y": 121.35818369983153,
+        "heading": "linear",
+        "startDeg": -90,
+        "endDeg": -90
+      },
+      "controlPoints": [],
+      "color": "#597BBA",
+      "locked": false
+    },
+    {
+      "id": "line-mxds7a22-7o3ol4",
+      "name": "Forward",
+      "endPoint": {
+        "x": 112.34108128932836,
+        "y": 40.274841081289324,
+        "heading": "linear",
+        "startDeg": -90,
+        "endDeg": -90
+      },
+      "controlPoints": [],
+      "color": "#A65C86",
+      "locked": false
+    },
+    {
+      "id": "line-mxds8nwz-yalcbj",
+      "name": "Park",
+      "endPoint": {
+        "x": 128.75304995505329,
+        "y": 40.274841081289324,
+        "heading": "linear",
+        "startDeg": 180,
+        "endDeg": 180
+      },
+      "controlPoints": [],
+      "color": "#8955A7",
+      "locked": false
     }
   ],
   "sequence": [
     {
       "kind": "path",
       "lineId": "line-mvlkoyt9-l6d38v"
-    },
-    {
-      "kind": "rotate",
-      "id": "mxcghcct-hxqn37",
-      "name": "HiveRotate",
-      "degrees": -90,
-      "locked": false,
-      "eventMarkers": []
     },
     {
       "kind": "wait",
@@ -82,12 +116,23 @@
       ]
     },
     {
+      "kind": "path",
+      "lineId": "line-mxds76hd-cim0r9"
+    },
+    {
+      "kind": "path",
+      "lineId": "line-mxds7a22-7o3ol4"
+    },
+    {
       "kind": "rotate",
-      "id": "mxcgyq0j-b6tjga",
-      "name": "RotateToForward",
+      "id": "mxds8xmz-onvooq",
+      "name": "",
       "degrees": 180,
-      "locked": false,
-      "eventMarkers": []
+      "locked": false
+    },
+    {
+      "kind": "path",
+      "lineId": "line-mxds8nwz-yalcbj"
     }
   ],
   "shapes": [
