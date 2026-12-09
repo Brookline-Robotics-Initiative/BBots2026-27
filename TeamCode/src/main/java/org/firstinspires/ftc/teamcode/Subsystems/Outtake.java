@@ -17,7 +17,7 @@ public class Outtake extends SubsystemBase {
   private final int RESET_POSITION = Constants.OuttakeConstants.OUTTAKE_START_POSITION;
   private int lastShootPosition = 0;
   private final double tolerance = 1; // TUNE
-  private final double kP = 0.05;
+  private final double kP = 0.0;
   private final double kI = 0.1;
   private final double kD = 0.0025;
   private final double kF = 0;
