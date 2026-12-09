@@ -17,8 +17,8 @@ public class Outtake extends SubsystemBase {
   private final int RESET_POSITION = Constants.OuttakeConstants.OUTTAKE_START_POSITION;
   private int lastShootPosition = 0;
   private final double tolerance = 1; // TUNE
-  private final double kP = 0.05;
-  private final double kI = 0.1;
+  private final double kP = 0.025;
+  private final double kI = 0.05;
   private final double kD = 0.0025;
   private final double kF = 0;
   // private boolean isMovingToTarget = false;
@@ -99,7 +99,7 @@ public class Outtake extends SubsystemBase {
 
   @Override
   public void periodic() {
-    telemetry.addData("outtake position", getPosition());
+    telemetry.addData("outtake position", getCyclePosition());
     telemetry.addData("outtake error", getCycleError());
     telemetry.addData("outtake power", outtakeMotor.get());
     telemetry.addData("at position", atPosition());
