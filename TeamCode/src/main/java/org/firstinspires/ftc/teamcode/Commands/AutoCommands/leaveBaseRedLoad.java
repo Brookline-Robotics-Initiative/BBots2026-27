@@ -17,11 +17,16 @@ import com.pedropathing.follower.Follower;
 import com.pedropathing.math.Pose;
 import com.pedropathing.paths.Path;
 import com.qualcomm.robotcore.hardware.HardwareMap;
+import com.seattlesolvers.solverslib.command.InstantCommand;
 import com.seattlesolvers.solverslib.command.SequentialCommandGroup;
+import com.seattlesolvers.solverslib.command.WaitUntilCommand;
 import com.seattlesolvers.solverslib.pedroCommand.FollowPathCommand;
+import com.turtletracerlib.TurtleTracerReader;
+import com.turtletracerlib.auto.TurtleAuto;
 import java.io.IOException;
 import org.firstinspires.ftc.robotcore.external.Telemetry;
 
+@TurtleAuto(name = "leaveBaseRedLoad")
 public class leaveBaseRedLoad extends SequentialCommandGroup {
 
   private final Follower follower;
@@ -30,27 +35,47 @@ public class leaveBaseRedLoad extends SequentialCommandGroup {
   // Poses
   private Pose startPoint;
   private Pose moveawayfromfrontwallblue;
+  private Pose Park;
 
   // Path chains
   private Path startPointTOmoveawayfromfrontwallblue;
+  private Path moveawayfromfrontwallblueTOPark;
 
   public leaveBaseRedLoad(final Follower follower, HardwareMap hw, Telemetry telemetry)
       throws IOException {
     this.follower = follower;
 
+    TurtleTracerReader pp = new TurtleTracerReader("leaveBaseRedLoad.turt", hw.appContext);
+
     // Load poses
-    startPoint = p.of(36.000, 134.700, 0);
-    moveawayfromfrontwallblue = p.of(36.000, 113.000, 0);
+    startPoint = pp.get("startPoint");
+    moveawayfromfrontwallblue = pp.get("moveawayfromfrontwallblue");
+    Park = pp.get("Park");
 
     follower.setPose(startPoint);
 
     buildPaths();
 
-    addCommands(new FollowPathCommand(follower, startPointTOmoveawayfromfrontwallblue));
+    addCommands(
+        new FollowPathCommand(follower, startPointTOmoveawayfromfrontwallblue),
+        new InstantCommand(
+            () -> {
+              follower.hold(follower.pose().withHeading(0.000));
+              follower.algorithm().reset();
+            }),
+        new WaitUntilCommand(
+            () ->
+                Math.abs(com.pedropathing.utils.Angle.error(follower.pose().heading(), 0.000))
+                    < 0.01),
+        new FollowPathCommand(follower, moveawayfromfrontwallblueTOPark));
   }
 
   public void buildPaths() {
     startPointTOmoveawayfromfrontwallblue =
-        line(startPoint, moveawayfromfrontwallblue).linear(Math.toRadians(0), Math.toRadians(0));
+        line(startPoint, moveawayfromfrontwallblue)
+            .linear(Math.toRadians(-90), Math.toRadians(-90));
+
+    moveawayfromfrontwallblueTOPark =
+        line(moveawayfromfrontwallblue, Park).linear(Math.toRadians(0), Math.toRadians(0));
   }
 }

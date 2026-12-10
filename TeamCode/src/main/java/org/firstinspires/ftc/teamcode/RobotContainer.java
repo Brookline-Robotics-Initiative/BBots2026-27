@@ -142,6 +142,8 @@ public class RobotContainer {
     new GamepadButton(gamepad2, GamepadKeys.Button.B).whenPressed(new ResetOuttakeCommand(outtake));
     new GamepadButton(gamepad2, GamepadKeys.Button.X)
         .whenPressed(new InstantCommand(outtake::stop, outtake));
+    new GamepadButton(gamepad2, GamepadKeys.Button.START)
+        .whenPressed(new InstantCommand(() -> drive.resetYaw()));
   }
 
   public void scheduleAutoCommands(final AutoMode selectedAutoMode) {
@@ -190,22 +192,23 @@ public class RobotContainer {
     // NamedCommands.registerCommand(
     // "IntakeOn", new InstantCommand(() -> intake.intake()), "Turn intake on (intake mode)");
     NamedCommands.registerCommand(
-        "IntakeAndStoreCommand",
-        () -> CommandScheduler.getInstance().schedule(new IntakeAndStoreCommand(intake, storage)));
-    NamedCommands.registerCommand(
         "OuttakeCommand",
-        () -> CommandScheduler.getInstance().schedule(new OuttakeCommand(outtake)));
+        () -> CommandScheduler.getInstance().schedule(new IntakeAndStoreCommand(intake, storage)));
+    // NamedCommands.registerCommand(
+    //     "OuttakeCommand",
+    //     () -> CommandScheduler.getInstance().schedule(new OuttakeCommand(outtake)));
     NamedCommands.registerCommand(
-        "StopIntake",
+        "StopOuttake",
         () ->
             CommandScheduler.getInstance()
                 .schedule(
                     new ParallelCommandGroup(
                         new InstantCommand(() -> intake.stop(), intake),
                         new InstantCommand(() -> storage.stop(), storage))));
-    NamedCommands.registerCommand(
-        "StopOuttake",
-        () -> CommandScheduler.getInstance().schedule(new InstantCommand(outtake::stop, outtake)));
+    // NamedCommands.registerCommand(
+    //     "StopOuttake",
+    //     () -> CommandScheduler.getInstance().schedule(new InstantCommand(outtake::stop,
+    // outtake)));
     NamedCommands.listAllCommands(telemetry);
   }
 

@@ -7,10 +7,10 @@
   },
   "startPoint": {
     "x": 33.10530964842088,
-    "y": 9.45624305282497,
+    "y": 10.843169982322863,
     "heading": "linear",
     "locked": false,
-    "startDeg": 0,
+    "startDeg": 90,
     "endDeg": 0
   },
   "lines": [
@@ -19,10 +19,10 @@
       "name": "moveAwayFromWall",
       "endPoint": {
         "x": 33.10530964842088,
-        "y": 20.276005359104058,
+        "y": 102.10469419947907,
         "heading": "linear",
-        "startDeg": 0,
-        "endDeg": 0
+        "startDeg": 90,
+        "endDeg": 90
       },
       "controlPoints": [],
       "color": "#8CD6B8",
@@ -33,12 +33,42 @@
       "waitBeforeName": "",
       "waitAfterName": "",
       "hidden": false
+    },
+    {
+      "id": "mxdsbmp0-75w9v0",
+      "name": "Left",
+      "endPoint": {
+        "x": 13.638371645049439,
+        "y": 102.10469419947907,
+        "heading": "linear",
+        "startDeg": 0,
+        "endDeg": 0
+      },
+      "controlPoints": [],
+      "color": "#B9D965",
+      "eventMarkers": [],
+      "waitBeforeMs": 0,
+      "waitAfterMs": 0,
+      "waitBeforeName": "",
+      "waitAfterName": ""
     }
   ],
   "sequence": [
     {
       "kind": "path",
       "lineId": "line-mw5nipeg-ottfw2"
+    },
+    {
+      "kind": "rotate",
+      "id": "mxdsc5bd-c8suc1",
+      "name": "",
+      "degrees": 0,
+      "locked": false,
+      "eventMarkers": []
+    },
+    {
+      "kind": "path",
+      "lineId": "mxdsbmp0-75w9v0"
     }
   ],
   "shapes": [

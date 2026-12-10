@@ -10,7 +10,7 @@
     "y": 9.906971649581845,
     "heading": "linear",
     "locked": false,
-    "startDeg": 0,
+    "startDeg": 90,
     "endDeg": 0
   },
   "lines": [
@@ -21,8 +21,8 @@
         "x": 56.421529957815935,
         "y": 21.49944477598411,
         "heading": "linear",
-        "startDeg": 0,
-        "endDeg": 0
+        "startDeg": 90,
+        "endDeg": 90
       },
       "controlPoints": [],
       "color": "#8CD6B8",
@@ -33,6 +33,66 @@
       "waitBeforeName": "",
       "waitAfterName": "",
       "hidden": false
+    },
+    {
+      "id": "line-mxdru7ia-fp3e18",
+      "name": "MoveLeft",
+      "endPoint": {
+        "x": 21.035058430717864,
+        "y": 21.49944477598411,
+        "heading": "linear",
+        "startDeg": 0,
+        "endDeg": 0
+      },
+      "controlPoints": [],
+      "color": "#5988A6",
+      "locked": false,
+      "eventMarkers": [],
+      "hidden": false,
+      "waitBeforeMs": 0,
+      "waitAfterMs": 0,
+      "waitBeforeName": "",
+      "waitAfterName": ""
+    },
+    {
+      "id": "line-mxdrubk2-u5y9yz",
+      "name": "Forward",
+      "endPoint": {
+        "x": 21.035058430717864,
+        "y": 103.14886188519326,
+        "heading": "linear",
+        "startDeg": 0,
+        "endDeg": 0
+      },
+      "controlPoints": [],
+      "color": "#579AC6",
+      "locked": false,
+      "eventMarkers": [],
+      "hidden": false,
+      "waitBeforeMs": 0,
+      "waitAfterMs": 0,
+      "waitBeforeName": "",
+      "waitAfterName": ""
+    },
+    {
+      "id": "line-mxdrue8e-mgk37f",
+      "name": "Park",
+      "endPoint": {
+        "x": 14.054626300243994,
+        "y": 103.14886188519326,
+        "heading": "linear",
+        "startDeg": 0,
+        "endDeg": 0
+      },
+      "controlPoints": [],
+      "color": "#9A78B7",
+      "locked": false,
+      "eventMarkers": [],
+      "hidden": false,
+      "waitBeforeMs": 0,
+      "waitAfterMs": 0,
+      "waitBeforeName": "",
+      "waitAfterName": ""
     }
   ],
   "sequence": [
@@ -41,25 +101,17 @@
       "lineId": "line-mvlkoyt9-l6d38v"
     },
     {
-      "kind": "rotate",
-      "id": "mxcghcct-hxqn37",
-      "name": "HiveRotate",
-      "degrees": 90,
-      "locked": false,
-      "eventMarkers": []
-    },
-    {
       "kind": "wait",
       "id": "mxcgie8p-i6nfju",
       "name": "OuttakeWait",
-      "durationMs": 2000,
+      "durationMs": 6000,
       "locked": false,
       "eventMarkers": [
         {
           "id": "event-mxcgoy7c-p47ihh",
           "name": "OuttakeCommand",
           "type": "parametric",
-          "position": 0.020000000000000018,
+          "position": 0.050000000000000044,
           "time": 3461,
           "endTime": 3461,
           "poseX": 63.61,
@@ -69,25 +121,60 @@
         },
         {
           "id": "event-mxcgqhzt-sy2zlm",
-          "name": "StopOuttake",
+          "name": "IntakeCommand",
           "type": "parametric",
-          "position": 0.5,
+          "position": 0.3999999999999999,
           "time": 3461,
           "endTime": 3461,
           "poseX": 63.61,
           "poseY": 20.86,
           "poseHeading": 0,
           "waitId": "mxcgie8p-i6nfju"
+        },
+        {
+          "id": "event-mxi3igg1-2fi5r9",
+          "name": "StopIntake",
+          "type": "parametric",
+          "position": 0.6000000000000001,
+          "time": 13798,
+          "endTime": 13798,
+          "poseX": 17.54,
+          "poseY": 103.15,
+          "poseHeading": 0,
+          "waitId": "mxcgie8p-i6nfju"
+        },
+        {
+          "id": "event-mxi3ij1j-58xla1",
+          "name": "OuttakeCommand",
+          "type": "parametric",
+          "position": 0.7,
+          "time": 13798,
+          "endTime": 13798,
+          "poseX": 17.54,
+          "poseY": 103.15,
+          "poseHeading": 0,
+          "waitId": "mxcgie8p-i6nfju"
         }
       ]
     },
     {
+      "kind": "path",
+      "lineId": "line-mxdru7ia-fp3e18"
+    },
+    {
+      "kind": "path",
+      "lineId": "line-mxdrubk2-u5y9yz"
+    },
+    {
       "kind": "rotate",
-      "id": "mxcgyq0j-b6tjga",
-      "name": "RotateToForward",
+      "id": "mxdrx7mt-3vm4s5",
+      "name": "",
       "degrees": 0,
-      "locked": false,
-      "eventMarkers": []
+      "locked": false
+    },
+    {
+      "kind": "path",
+      "lineId": "line-mxdrue8e-mgk37f"
     }
   ],
   "shapes": [
