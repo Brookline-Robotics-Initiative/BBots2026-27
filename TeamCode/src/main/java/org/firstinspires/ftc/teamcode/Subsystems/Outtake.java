@@ -99,7 +99,7 @@ public class Outtake extends SubsystemBase {
 
   @Override
   public void periodic() {
-    telemetry.addData("outtake position", getPosition());
+    telemetry.addData("outtake position", getCyclePosition());
     telemetry.addData("outtake error", getCycleError());
     telemetry.addData("outtake power", outtakeMotor.get());
     telemetry.addData("at position", atPosition());
