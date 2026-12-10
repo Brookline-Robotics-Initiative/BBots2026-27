@@ -39,7 +39,7 @@ public class Constants {
         OUTTAKE_RPM * OUTTAKE_TICKS_PER_REV / 60; // 2800 ticks/s
 
     public static final double OUTTAKE_SPEED = 3000; // TODO!!!
-    public static final int OUTTAKE_START_POSITION = 26; // TODO!!!
+    public static final int OUTTAKE_START_POSITION = 6; // TODO!!!
   }
 
   public static class StorageConstants {
@@ -47,7 +47,7 @@ public class Constants {
     public static final String STORAGE_ID = "storageMotor";
     public static final double STORAGE_MAX_VELOCITY =
         STORAGE_MOTOR_TYPE.getAchievableMaxTicksPerSecond(); // 2800 aka 6000 rpm
-    public static final double INTAKE_VELOCITY = STORAGE_MAX_VELOCITY * 0.9; // 560 aka 1200 rpm
-    public static final double EXPEL_VELOCITY = STORAGE_MAX_VELOCITY * 0.1; // 560 aka 1200 rpm
+    public static final double INTAKE_VELOCITY = STORAGE_MAX_VELOCITY * 0.5; // 560 aka 1200 rpm
+    public static final double EXPEL_VELOCITY = STORAGE_MAX_VELOCITY * 0.4; // 560 aka 1200 rpm
   }
 }

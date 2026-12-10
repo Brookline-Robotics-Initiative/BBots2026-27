@@ -35,11 +35,11 @@ public class Storage extends SubsystemBase {
   }
 
   public void store() {
-    setVelocity(-1 * Constants.IntakeConstants.INTAKE_VELOCITY);
+    setVelocity(-1 * Constants.StorageConstants.INTAKE_VELOCITY);
   }
 
   public void expel() {
-    setVelocity(Constants.IntakeConstants.EXPEL_VELOCITY);
+    setVelocity(Constants.StorageConstants.EXPEL_VELOCITY);
   }
 
   public void stop() {
