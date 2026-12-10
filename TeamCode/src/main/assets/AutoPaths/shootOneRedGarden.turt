@@ -104,14 +104,14 @@
       "kind": "wait",
       "id": "mxcgie8p-i6nfju",
       "name": "OuttakeWait",
-      "durationMs": 2000,
+      "durationMs": 6000,
       "locked": false,
       "eventMarkers": [
         {
           "id": "event-mxcgoy7c-p47ihh",
           "name": "OuttakeCommand",
           "type": "parametric",
-          "position": 0.020000000000000018,
+          "position": 0.050000000000000044,
           "time": 3461,
           "endTime": 3461,
           "poseX": 63.61,
@@ -121,13 +121,37 @@
         },
         {
           "id": "event-mxcgqhzt-sy2zlm",
-          "name": "StopOuttake",
+          "name": "IntakeCommand",
           "type": "parametric",
-          "position": 0.5,
+          "position": 0.3999999999999999,
           "time": 3461,
           "endTime": 3461,
           "poseX": 63.61,
           "poseY": 20.86,
+          "poseHeading": 0,
+          "waitId": "mxcgie8p-i6nfju"
+        },
+        {
+          "id": "event-mxi3igg1-2fi5r9",
+          "name": "StopIntake",
+          "type": "parametric",
+          "position": 0.6000000000000001,
+          "time": 13798,
+          "endTime": 13798,
+          "poseX": 17.54,
+          "poseY": 103.15,
+          "poseHeading": 0,
+          "waitId": "mxcgie8p-i6nfju"
+        },
+        {
+          "id": "event-mxi3ij1j-58xla1",
+          "name": "OuttakeCommand",
+          "type": "parametric",
+          "position": 0.7,
+          "time": 13798,
+          "endTime": 13798,
+          "poseX": 17.54,
+          "poseY": 103.15,
           "poseHeading": 0,
           "waitId": "mxcgie8p-i6nfju"
         }

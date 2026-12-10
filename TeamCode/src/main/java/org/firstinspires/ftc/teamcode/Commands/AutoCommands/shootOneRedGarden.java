@@ -65,10 +65,9 @@ public class shootOneRedGarden extends SequentialCommandGroup {
       "shootOneRedGarden.turt",
       hw.appContext
     );
-    pp.onEvent(
-      "OuttakeCommand",
-      NamedCommands.getCommand("OuttakeCommand")
-    ).onEvent("StopOuttake", NamedCommands.getCommand("StopOuttake"));
+    pp.onEvent("OuttakeCommand", NamedCommands.getCommand("OuttakeCommand"))
+      .onEvent("IntakeCommand", NamedCommands.getCommand("IntakeCommand"))
+      .onEvent("StopIntake", NamedCommands.getCommand("StopIntake"));
 
     tracker = new ProgressTracker(follower, telemetry);
 
@@ -86,19 +85,29 @@ public class shootOneRedGarden extends SequentialCommandGroup {
     addCommands(
       new FollowPathCommand(follower, startPointTODriveToShoot),
       new ParallelRaceGroup(
-        new WaitCommand(2000),
+        new WaitCommand(6000),
         new SequentialCommandGroup(
-          new WaitCommand(40),
+          new WaitCommand(300),
           new InstantCommand(() -> {
-            tracker.registerEvent("OuttakeCommand", 0.020);
+            tracker.registerEvent("OuttakeCommand", 0.050);
             tracker.executeEvent("OuttakeCommand");
           }),
-          new WaitCommand(960),
+          new WaitCommand(2100),
           new InstantCommand(() -> {
-            tracker.registerEvent("StopOuttake", 0.500);
-            tracker.executeEvent("StopOuttake");
+            tracker.registerEvent("IntakeCommand", 0.400);
+            tracker.executeEvent("IntakeCommand");
           }),
-          new WaitCommand(1000)
+          new WaitCommand(1200),
+          new InstantCommand(() -> {
+            tracker.registerEvent("StopIntake", 0.600);
+            tracker.executeEvent("StopIntake");
+          }),
+          new WaitCommand(600),
+          new InstantCommand(() -> {
+            tracker.registerEvent("OuttakeCommand", 0.700);
+            tracker.executeEvent("OuttakeCommand");
+          }),
+          new WaitCommand(1800)
         )
       ),
       new FollowPathCommand(follower, DriveToShootTOMoveLeft),

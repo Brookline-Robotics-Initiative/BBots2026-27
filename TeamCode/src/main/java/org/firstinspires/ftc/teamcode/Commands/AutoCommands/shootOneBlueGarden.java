@@ -10,15 +10,19 @@
 
 package org.firstinspires.ftc.teamcode.Commands.AutoCommands;
 
+import static com.pedropathing.api.Paths.curve;
 import static com.pedropathing.api.Paths.line;
+import static com.pedropathing.api.Paths.path;
 
 import com.pedropathing.api.PoseFactory;
 import com.pedropathing.follower.Follower;
 import com.pedropathing.math.Pose;
 import com.pedropathing.paths.Path;
+import com.pedropathing.paths.interpolator.Interpolator;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.seattlesolvers.solverslib.command.InstantCommand;
 import com.seattlesolvers.solverslib.command.ParallelRaceGroup;
+import com.seattlesolvers.solverslib.command.RunCommand;
 import com.seattlesolvers.solverslib.command.SequentialCommandGroup;
 import com.seattlesolvers.solverslib.command.WaitCommand;
 import com.seattlesolvers.solverslib.command.WaitUntilCommand;
@@ -50,13 +54,20 @@ public class shootOneBlueGarden extends SequentialCommandGroup {
   private Path LeftTOForward;
   private Path ForwardTOPark;
 
-  public shootOneBlueGarden(final Follower follower, HardwareMap hw, Telemetry telemetry)
-      throws IOException {
+  public shootOneBlueGarden(
+    final Follower follower,
+    HardwareMap hw,
+    Telemetry telemetry
+  ) throws IOException {
     this.follower = follower;
 
-    TurtleTracerReader pp = new TurtleTracerReader("shootOneBlueGarden.turt", hw.appContext);
+    TurtleTracerReader pp = new TurtleTracerReader(
+      "shootOneBlueGarden.turt",
+      hw.appContext
+    );
     pp.onEvent("OuttakeCommand", NamedCommands.getCommand("OuttakeCommand"))
-        .onEvent("StopOuttake", NamedCommands.getCommand("StopOuttake"));
+      .onEvent("IntakeCommand", NamedCommands.getCommand("IntakeCommand"))
+      .onEvent("StopIntake", NamedCommands.getCommand("StopIntake"));
 
     tracker = new ProgressTracker(follower, telemetry);
 
@@ -72,45 +83,68 @@ public class shootOneBlueGarden extends SequentialCommandGroup {
     buildPaths();
 
     addCommands(
-        new FollowPathCommand(follower, startPointTODriveToShoot),
-        new ParallelRaceGroup(
-            new WaitCommand(2000),
-            new SequentialCommandGroup(
-                new WaitCommand(40),
-                new InstantCommand(
-                    () -> {
-                      tracker.registerEvent("OuttakeCommand", 0.020);
-                      tracker.executeEvent("OuttakeCommand");
-                    }),
-                new WaitCommand(960),
-                new InstantCommand(
-                    () -> {
-                      tracker.registerEvent("StopOuttake", 0.500);
-                      tracker.executeEvent("StopOuttake");
-                    }),
-                new WaitCommand(1000))),
-        new FollowPathCommand(follower, DriveToShootTOLeft),
-        new FollowPathCommand(follower, LeftTOForward),
-        new InstantCommand(
-            () -> {
-              follower.hold(follower.pose().withHeading(3.142));
-              follower.algorithm().reset();
-            }),
-        new WaitUntilCommand(
-            () ->
-                Math.abs(com.pedropathing.utils.Angle.error(follower.pose().heading(), 3.142))
-                    < 0.01),
-        new FollowPathCommand(follower, ForwardTOPark));
+      new FollowPathCommand(follower, startPointTODriveToShoot),
+      new ParallelRaceGroup(
+        new WaitCommand(6000),
+        new SequentialCommandGroup(
+          new WaitCommand(300),
+          new InstantCommand(() -> {
+            tracker.registerEvent("OuttakeCommand", 0.050);
+            tracker.executeEvent("OuttakeCommand");
+          }),
+          new WaitCommand(2100),
+          new InstantCommand(() -> {
+            tracker.registerEvent("IntakeCommand", 0.400);
+            tracker.executeEvent("IntakeCommand");
+          }),
+          new WaitCommand(1200),
+          new InstantCommand(() -> {
+            tracker.registerEvent("StopIntake", 0.600);
+            tracker.executeEvent("StopIntake");
+          }),
+          new WaitCommand(600),
+          new InstantCommand(() -> {
+            tracker.registerEvent("OuttakeCommand", 0.700);
+            tracker.executeEvent("OuttakeCommand");
+          }),
+          new WaitCommand(1800)
+        )
+      ),
+      new FollowPathCommand(follower, DriveToShootTOLeft),
+      new FollowPathCommand(follower, LeftTOForward),
+      new InstantCommand(() -> {
+        follower.hold(follower.pose().withHeading(3.142));
+        follower.algorithm().reset();
+      }),
+      new WaitUntilCommand(
+        () ->
+          Math.abs(
+            com.pedropathing.utils.Angle.error(follower.pose().heading(), 3.142)
+          ) < 0.01
+      ),
+      new FollowPathCommand(follower, ForwardTOPark)
+    );
   }
 
   public void buildPaths() {
-    startPointTODriveToShoot =
-        line(startPoint, DriveToShoot).linear(Math.toRadians(-90), Math.toRadians(-90));
+    startPointTODriveToShoot = line(startPoint, DriveToShoot).linear(
+      Math.toRadians(-90),
+      Math.toRadians(-90)
+    );
 
-    DriveToShootTOLeft = line(DriveToShoot, Left).linear(Math.toRadians(-90), Math.toRadians(-90));
+    DriveToShootTOLeft = line(DriveToShoot, Left).linear(
+      Math.toRadians(-90),
+      Math.toRadians(-90)
+    );
 
-    LeftTOForward = line(Left, Forward).linear(Math.toRadians(-90), Math.toRadians(-90));
+    LeftTOForward = line(Left, Forward).linear(
+      Math.toRadians(-90),
+      Math.toRadians(-90)
+    );
 
-    ForwardTOPark = line(Forward, Park).linear(Math.toRadians(180), Math.toRadians(180));
+    ForwardTOPark = line(Forward, Park).linear(
+      Math.toRadians(180),
+      Math.toRadians(180)
+    );
   }
 }
