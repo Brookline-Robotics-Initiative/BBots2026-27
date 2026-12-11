@@ -63,7 +63,7 @@ public class hive1 extends SequentialCommandGroup {
     IntakeGarden_line1_control1 = p.of(10.750, 42.373, 0.0);
     GardenBackUp = p.of(10.750, 34.476, -90);
     GardenToShoot = p.of(60.000, 34.476, 90);
-    ShootToPark = p.of(13.570, 104.439, 0);
+    ShootToPark = p.of(12.414, 97.274, 0);
     ShootToPark_line4_control1 = p.of(9.116, 29.427, 0.0);
 
     follower.setPose(startPoint);
@@ -77,6 +77,16 @@ public class hive1 extends SequentialCommandGroup {
       new WaitCommand(500),
       new FollowPathCommand(follower, IntakeGardenTOGardenBackUp),
       new FollowPathCommand(follower, GardenBackUpTOGardenToShoot),
+      new InstantCommand(() -> {
+        follower.hold(follower.pose().withHeading(1.571));
+        follower.algorithm().reset();
+      }),
+      new WaitUntilCommand(
+        () ->
+          Math.abs(
+            com.pedropathing.utils.Angle.error(follower.pose().heading(), 1.571)
+          ) < 0.01
+      ),
       new WaitCommand(2000),
       new FollowPathCommand(follower, GardenToShootTOShootToPark)
     );
