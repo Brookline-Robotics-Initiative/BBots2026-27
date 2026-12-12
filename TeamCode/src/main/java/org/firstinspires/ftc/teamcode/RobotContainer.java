@@ -190,13 +190,13 @@ public class RobotContainer {
     // NamedCommands.registerCommand(
     // "IntakeOn", new InstantCommand(() -> intake.intake()), "Turn intake on (intake mode)");
     NamedCommands.registerCommand(
-        "OuttakeCommand",
+        "IntakeCommand",
         () -> CommandScheduler.getInstance().schedule(new IntakeAndStoreCommand(intake, storage)));
-    // NamedCommands.registerCommand(
-    //     "OuttakeCommand",
-    //     () -> CommandScheduler.getInstance().schedule(new OuttakeCommand(outtake)));
     NamedCommands.registerCommand(
-        "StopOuttake",
+        "OuttakeCommand",
+        () -> CommandScheduler.getInstance().schedule(new OuttakeCommand(outtake)));
+    NamedCommands.registerCommand(
+        "StopIntake",
         () ->
             CommandScheduler.getInstance()
                 .schedule(
