@@ -21,12 +21,9 @@ import com.seattlesolvers.solverslib.command.InstantCommand;
 import com.seattlesolvers.solverslib.command.SequentialCommandGroup;
 import com.seattlesolvers.solverslib.command.WaitUntilCommand;
 import com.seattlesolvers.solverslib.pedroCommand.FollowPathCommand;
-import com.turtletracerlib.TurtleTracerReader;
-import com.turtletracerlib.auto.TurtleAuto;
 import java.io.IOException;
 import org.firstinspires.ftc.robotcore.external.Telemetry;
 
-@TurtleAuto(name = "leaveBaseRedLoad")
 public class leaveBaseRedLoad extends SequentialCommandGroup {
 
   private final Follower follower;
@@ -45,12 +42,10 @@ public class leaveBaseRedLoad extends SequentialCommandGroup {
       throws IOException {
     this.follower = follower;
 
-    TurtleTracerReader pp = new TurtleTracerReader("leaveBaseRedLoad.turt", hw.appContext);
-
     // Load poses
-    startPoint = pp.get("startPoint");
-    moveawayfromfrontwallblue = pp.get("moveawayfromfrontwallblue");
-    Park = pp.get("Park");
+    startPoint = p.of(33.294, 134.249, -90);
+    moveawayfromfrontwallblue = p.of(33.294, 111.703, -90);
+    Park = p.of(14.563, 111.703, 0);
 
     follower.setPose(startPoint);
 

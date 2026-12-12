@@ -16,19 +16,18 @@ import java.io.IOException;
 import org.firstinspires.ftc.robotcore.external.Telemetry;
 import org.firstinspires.ftc.teamcode.Commands.AutoCommands.AutoChooser;
 import org.firstinspires.ftc.teamcode.Commands.AutoCommands.TelemetryCalibration;
-import org.firstinspires.ftc.teamcode.Commands.AutoCommands.hive1;
 import org.firstinspires.ftc.teamcode.Commands.AutoCommands.leaveBaseBlueGarden;
 import org.firstinspires.ftc.teamcode.Commands.AutoCommands.leaveBaseBlueLoad;
 import org.firstinspires.ftc.teamcode.Commands.AutoCommands.leaveBaseRedGarden;
 import org.firstinspires.ftc.teamcode.Commands.AutoCommands.leaveBaseRedLoad;
-import org.firstinspires.ftc.teamcode.Commands.AutoCommands.shootOneBlueGarden;
-import org.firstinspires.ftc.teamcode.Commands.AutoCommands.shootOneRedGarden;
+import org.firstinspires.ftc.teamcode.Commands.AutoCommands.shootTwoBlueGarden;
+import org.firstinspires.ftc.teamcode.Commands.AutoCommands.shootTwoRedGarden;
 // import org.firstinspires.ftc.teamcode.Commands.ResetOuttakeCommand;
 import org.firstinspires.ftc.teamcode.Commands.DriveCommand;
 import org.firstinspires.ftc.teamcode.Commands.ExpelBothCommand;
 import org.firstinspires.ftc.teamcode.Commands.IntakeAndStoreCommand;
+import org.firstinspires.ftc.teamcode.Commands.MaintainOuttakeCommand;
 import org.firstinspires.ftc.teamcode.Commands.OuttakeCommand;
-import org.firstinspires.ftc.teamcode.Commands.ResetOuttakeCommand;
 import org.firstinspires.ftc.teamcode.Subsystems.Drivetrain;
 import org.firstinspires.ftc.teamcode.Subsystems.Intake;
 import org.firstinspires.ftc.teamcode.Subsystems.Outtake;
@@ -66,8 +65,8 @@ public class RobotContainer {
     leaveBaseBlueLoad,
     leaveBaseRedGarden,
     leaveBaseRedLoad,
-    shootOneBlueGarden,
-    shootOneRedGarden,
+    shootTwoBlueGarden,
+    shootTwoRedGarden,
     TelemetryCalibrationAuto;
   }
 
@@ -108,6 +107,7 @@ public class RobotContainer {
 
     // Default commands
     drive.setDefaultCommand(new DriveCommand(drive, gamepad1));
+    outtake.setDefaultCommand(new MaintainOuttakeCommand(outtake));
     //    outtake.setDefaultCommand(new OuttakeCommand(outtake));
     // Button bindings
     configureButtonBindings();
@@ -139,9 +139,10 @@ public class RobotContainer {
                 new InstantCommand(() -> storage.stop(), storage)));
     // Gamepad 2 buttons
     new GamepadButton(gamepad2, GamepadKeys.Button.A).whenPressed(new OuttakeCommand(outtake));
-    new GamepadButton(gamepad2, GamepadKeys.Button.B).whenPressed(new ResetOuttakeCommand(outtake));
-    new GamepadButton(gamepad2, GamepadKeys.Button.X)
-        .whenPressed(new InstantCommand(outtake::stop, outtake));
+    // new GamepadButton(gamepad2, GamepadKeys.Button.B).whenPressed(new
+    // ResetOuttakeCommand(outtake));
+    // new GamepadButton(gamepad2, GamepadKeys.Button.X)
+    //     .whenPressed(new InstantCommand(outtake::stop, outtake));
     new GamepadButton(gamepad2, GamepadKeys.Button.START)
         .whenPressed(new InstantCommand(() -> drive.resetYaw()));
   }
@@ -153,9 +154,6 @@ public class RobotContainer {
     try {
       if (selectedAutoMode == AutoMode.DoNothingAuto) {
         CommandScheduler.getInstance().schedule(new InstantCommand());
-      } else if (selectedAutoMode == AutoMode.hive1) {
-        CommandScheduler.getInstance()
-            .schedule(new hive1(autoDrive.getFollower(), hardwareMap, telemetry));
       } else if (selectedAutoMode == AutoMode.leaveBaseBlueGarden) {
         CommandScheduler.getInstance()
             .schedule(new leaveBaseBlueGarden(autoDrive.getFollower(), hardwareMap, telemetry));
@@ -168,12 +166,12 @@ public class RobotContainer {
       } else if (selectedAutoMode == AutoMode.leaveBaseRedLoad) {
         CommandScheduler.getInstance()
             .schedule(new leaveBaseRedLoad(autoDrive.getFollower(), hardwareMap, telemetry));
-      } else if (selectedAutoMode == AutoMode.shootOneBlueGarden) {
+      } else if (selectedAutoMode == AutoMode.shootTwoBlueGarden) {
         CommandScheduler.getInstance()
-            .schedule(new shootOneBlueGarden(autoDrive.getFollower(), hardwareMap, telemetry));
-      } else if (selectedAutoMode == AutoMode.shootOneRedGarden) {
+            .schedule(new shootTwoBlueGarden(autoDrive.getFollower(), hardwareMap, telemetry));
+      } else if (selectedAutoMode == AutoMode.shootTwoRedGarden) {
         CommandScheduler.getInstance()
-            .schedule(new shootOneRedGarden(autoDrive.getFollower(), hardwareMap, telemetry));
+            .schedule(new shootTwoRedGarden(autoDrive.getFollower(), hardwareMap, telemetry));
       } else if (selectedAutoMode == AutoMode.TelemetryCalibrationAuto) {
         CommandScheduler.getInstance()
             .schedule(new TelemetryCalibration(autoDrive.getFollower(), hardwareMap, telemetry));

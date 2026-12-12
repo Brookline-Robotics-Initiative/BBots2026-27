@@ -17,7 +17,6 @@ import com.pedropathing.api.PoseFactory;
 import com.pedropathing.follower.Follower;
 import com.pedropathing.math.Pose;
 import com.pedropathing.paths.Path;
-import com.pedropathing.paths.interpolator.Interpolator;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.seattlesolvers.solverslib.command.SequentialCommandGroup;
 import com.seattlesolvers.solverslib.command.WaitCommand;
@@ -47,10 +46,10 @@ public class shootBothSides extends SequentialCommandGroup {
     this.follower = follower;
 
     // Load poses
-    startPoint = p.of(54.915, 13.762, 90);
+    startPoint = p.of(60.000, 9.602, 90);
     ShootPosition = p.of(60.000, 25.313, 90);
     Garden = p.of(14.494, 11.906, -90);
-    Garden_line1_control1 = p.of(15.650, 54.080, 0.0);
+    Garden_line1_control1 = p.of(15.650, 50.613, 0.0);
     ShootPosition_line2_control1 = p.of(36.855, 9.602, 0.0);
 
     follower.setPose(startPoint);
@@ -70,8 +69,8 @@ public class shootBothSides extends SequentialCommandGroup {
         line(startPoint, ShootPosition).linear(Math.toRadians(90), Math.toRadians(90));
 
     ShootPositionTOGarden =
-        curve(ShootPosition, p.of(15.650, 54.080, 0.0), Garden)
-            .heading(Interpolator.longLinear(Math.toRadians(-89), Math.toRadians(-90)));
+        curve(ShootPosition, p.of(15.650, 50.613, 0.0), Garden)
+            .linear(Math.toRadians(90), Math.toRadians(-90));
 
     GardenTOShootPosition =
         curve(Garden, p.of(36.855, 9.602, 0.0), ShootPosition)

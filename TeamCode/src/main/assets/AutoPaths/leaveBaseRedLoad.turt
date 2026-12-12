@@ -46,7 +46,13 @@
       },
       "controlPoints": [],
       "color": "#75CB6B",
-      "locked": false
+      "locked": false,
+      "eventMarkers": [],
+      "hidden": false,
+      "waitBeforeMs": 0,
+      "waitAfterMs": 0,
+      "waitBeforeName": "",
+      "waitAfterName": ""
     }
   ],
   "sequence": [
