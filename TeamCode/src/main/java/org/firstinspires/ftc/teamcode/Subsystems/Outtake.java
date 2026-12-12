@@ -4,6 +4,7 @@ import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.seattlesolvers.solverslib.command.SubsystemBase;
 import com.seattlesolvers.solverslib.controller.PIDFController;
 import com.seattlesolvers.solverslib.hardware.motors.Motor;
+import com.seattlesolvers.solverslib.hardware.motors.Motor.ZeroPowerBehavior;
 import com.seattlesolvers.solverslib.hardware.motors.MotorEx;
 import org.firstinspires.ftc.robotcore.external.Telemetry;
 import org.firstinspires.ftc.teamcode.Constants;
@@ -112,5 +113,11 @@ public class Outtake extends SubsystemBase {
 
   public void resetEncoder() {
     outtakeMotor.resetEncoder();
+    outtakeMotor.setZeroPowerBehavior(ZeroPowerBehavior.BRAKE);
+    lastShootPosition = 0;
+  }
+
+  public void fall() {
+    outtakeMotor.setZeroPowerBehavior(ZeroPowerBehavior.FLOAT);
   }
 }
