@@ -1,0 +1,233 @@
+{
+  "version": "2.7.1",
+  "header": {
+    "info": "Created with Turtle Tracer",
+    "copyright": "Copyright 2026 Matthew Allen. Licensed under the Modified Apache License, Version 2.0.",
+    "link": "https://github.com/Mallen220/TurtleTracer"
+  },
+  "startPoint": {
+    "x": 56.421529957815935,
+    "y": 9.906971649581845,
+    "heading": "linear",
+    "locked": false,
+    "startDeg": 90,
+    "endDeg": 0
+  },
+  "lines": [
+    {
+      "id": "line-mvlkoyt9-l6d38v",
+      "name": "DriveToShoot",
+      "endPoint": {
+        "x": 56.421529957815935,
+        "y": 21.49944477598411,
+        "heading": "linear",
+        "startDeg": 90,
+        "endDeg": 90
+      },
+      "controlPoints": [],
+      "color": "#8CD6B8",
+      "eventMarkers": [],
+      "locked": false,
+      "waitBeforeMs": 0,
+      "waitAfterMs": 0,
+      "waitBeforeName": "",
+      "waitAfterName": "",
+      "hidden": false
+    },
+    {
+      "id": "line-mxdru7ia-fp3e18",
+      "name": "MoveLeft",
+      "endPoint": {
+        "x": 21.035058430717864,
+        "y": 21.49944477598411,
+        "heading": "linear",
+        "startDeg": 0,
+        "endDeg": 0
+      },
+      "controlPoints": [],
+      "color": "#5988A6",
+      "locked": false,
+      "eventMarkers": [],
+      "hidden": false,
+      "waitBeforeMs": 0,
+      "waitAfterMs": 0,
+      "waitBeforeName": "",
+      "waitAfterName": ""
+    },
+    {
+      "id": "line-mxdrubk2-u5y9yz",
+      "name": "Forward",
+      "endPoint": {
+        "x": 21.035058430717864,
+        "y": 103.14886188519326,
+        "heading": "linear",
+        "startDeg": 0,
+        "endDeg": 0
+      },
+      "controlPoints": [],
+      "color": "#579AC6",
+      "locked": false,
+      "eventMarkers": [],
+      "hidden": false,
+      "waitBeforeMs": 0,
+      "waitAfterMs": 0,
+      "waitBeforeName": "",
+      "waitAfterName": ""
+    },
+    {
+      "id": "line-mxdrue8e-mgk37f",
+      "name": "Park",
+      "endPoint": {
+        "x": 14.054626300243994,
+        "y": 103.14886188519326,
+        "heading": "linear",
+        "startDeg": 0,
+        "endDeg": 0
+      },
+      "controlPoints": [],
+      "color": "#9A78B7",
+      "locked": false,
+      "eventMarkers": [],
+      "hidden": false,
+      "waitBeforeMs": 0,
+      "waitAfterMs": 0,
+      "waitBeforeName": "",
+      "waitAfterName": ""
+    }
+  ],
+  "sequence": [
+    {
+      "kind": "path",
+      "lineId": "line-mvlkoyt9-l6d38v"
+    },
+    {
+      "kind": "wait",
+      "id": "mxcgie8p-i6nfju",
+      "name": "OuttakeWait",
+      "durationMs": 6000,
+      "locked": false,
+      "eventMarkers": [
+        {
+          "id": "event-mxcgoy7c-p47ihh",
+          "name": "OuttakeCommand",
+          "type": "parametric",
+          "position": 0.050000000000000044,
+          "time": 3461,
+          "endTime": 3461,
+          "poseX": 63.61,
+          "poseY": 20.86,
+          "poseHeading": 0,
+          "waitId": "mxcgie8p-i6nfju"
+        },
+        {
+          "id": "event-mxcgqhzt-sy2zlm",
+          "name": "IntakeCommand",
+          "type": "parametric",
+          "position": 0.3999999999999999,
+          "time": 3461,
+          "endTime": 3461,
+          "poseX": 63.61,
+          "poseY": 20.86,
+          "poseHeading": 0,
+          "waitId": "mxcgie8p-i6nfju"
+        },
+        {
+          "id": "event-mxi3igg1-2fi5r9",
+          "name": "StopIntake",
+          "type": "parametric",
+          "position": 0.6000000000000001,
+          "time": 13798,
+          "endTime": 13798,
+          "poseX": 17.54,
+          "poseY": 103.15,
+          "poseHeading": 0,
+          "waitId": "mxcgie8p-i6nfju"
+        },
+        {
+          "id": "event-mxi3ij1j-58xla1",
+          "name": "OuttakeCommand",
+          "type": "parametric",
+          "position": 0.7,
+          "time": 13798,
+          "endTime": 13798,
+          "poseX": 17.54,
+          "poseY": 103.15,
+          "poseHeading": 0,
+          "waitId": "mxcgie8p-i6nfju"
+        }
+      ]
+    },
+    {
+      "kind": "path",
+      "lineId": "line-mxdru7ia-fp3e18"
+    },
+    {
+      "kind": "path",
+      "lineId": "line-mxdrubk2-u5y9yz"
+    },
+    {
+      "kind": "rotate",
+      "id": "mxdrx7mt-3vm4s5",
+      "name": "",
+      "degrees": 0,
+      "locked": false
+    },
+    {
+      "kind": "path",
+      "lineId": "line-mxdrue8e-mgk37f"
+    }
+  ],
+  "shapes": [
+    {
+      "id": "biobuzz-hive-red",
+      "name": "HiveRedSide",
+      "vertices": [
+        {
+          "x": 46.5,
+          "y": 92
+        },
+        {
+          "x": 46.5,
+          "y": 52
+        },
+        {
+          "x": 49,
+          "y": 52
+        },
+        {
+          "x": 49,
+          "y": 92
+        }
+      ],
+      "color": "#3f3f3f",
+      "fillColor": "#fca5a5",
+      "type": "obstacle"
+    },
+    {
+      "id": "biobuzz-hive-blue",
+      "name": "HiveBlueSide",
+      "vertices": [
+        {
+          "x": 95,
+          "y": 92
+        },
+        {
+          "x": 95,
+          "y": 52
+        },
+        {
+          "x": 97.5,
+          "y": 52
+        },
+        {
+          "x": 97.5,
+          "y": 92
+        }
+      ],
+      "color": "#3f3f3f",
+      "fillColor": "#fca5a5",
+      "type": "obstacle"
+    }
+  ],
+  "extraData": {}
+}

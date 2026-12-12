@@ -16,18 +16,16 @@ import java.io.IOException;
 import org.firstinspires.ftc.robotcore.external.Telemetry;
 import org.firstinspires.ftc.teamcode.Commands.AutoCommands.AutoChooser;
 import org.firstinspires.ftc.teamcode.Commands.AutoCommands.TelemetryCalibration;
-import org.firstinspires.ftc.teamcode.Commands.AutoCommands.hive1;
 import org.firstinspires.ftc.teamcode.Commands.AutoCommands.leaveBaseBlueGarden;
 import org.firstinspires.ftc.teamcode.Commands.AutoCommands.leaveBaseBlueLoad;
 import org.firstinspires.ftc.teamcode.Commands.AutoCommands.leaveBaseRedGarden;
 import org.firstinspires.ftc.teamcode.Commands.AutoCommands.leaveBaseRedLoad;
-import org.firstinspires.ftc.teamcode.Commands.AutoCommands.shootOneBlueGarden;
-import org.firstinspires.ftc.teamcode.Commands.AutoCommands.shootOneRedGarden;
+import org.firstinspires.ftc.teamcode.Commands.AutoCommands.shootTwoBlueGarden;
+import org.firstinspires.ftc.teamcode.Commands.AutoCommands.shootTwoRedGarden;
 // import org.firstinspires.ftc.teamcode.Commands.ResetOuttakeCommand;
 import org.firstinspires.ftc.teamcode.Commands.DriveCommand;
 import org.firstinspires.ftc.teamcode.Commands.ExpelBothCommand;
 import org.firstinspires.ftc.teamcode.Commands.IntakeAndStoreCommand;
-import org.firstinspires.ftc.teamcode.Commands.IntakeCommand;
 import org.firstinspires.ftc.teamcode.Commands.MaintainOuttakeCommand;
 import org.firstinspires.ftc.teamcode.Commands.OuttakeCommand;
 import org.firstinspires.ftc.teamcode.Subsystems.Drivetrain;
@@ -67,8 +65,8 @@ public class RobotContainer {
     leaveBaseBlueLoad,
     leaveBaseRedGarden,
     leaveBaseRedLoad,
-    shootOneBlueGarden,
-    shootOneRedGarden,
+    shootTwoBlueGarden,
+    shootTwoRedGarden,
     TelemetryCalibrationAuto;
   }
 
@@ -156,9 +154,6 @@ public class RobotContainer {
     try {
       if (selectedAutoMode == AutoMode.DoNothingAuto) {
         CommandScheduler.getInstance().schedule(new InstantCommand());
-      } else if (selectedAutoMode == AutoMode.hive1) {
-        CommandScheduler.getInstance()
-            .schedule(new hive1(autoDrive.getFollower(), hardwareMap, telemetry));
       } else if (selectedAutoMode == AutoMode.leaveBaseBlueGarden) {
         CommandScheduler.getInstance()
             .schedule(new leaveBaseBlueGarden(autoDrive.getFollower(), hardwareMap, telemetry));
@@ -171,12 +166,12 @@ public class RobotContainer {
       } else if (selectedAutoMode == AutoMode.leaveBaseRedLoad) {
         CommandScheduler.getInstance()
             .schedule(new leaveBaseRedLoad(autoDrive.getFollower(), hardwareMap, telemetry));
-      } else if (selectedAutoMode == AutoMode.shootOneBlueGarden) {
+      } else if (selectedAutoMode == AutoMode.shootTwoBlueGarden) {
         CommandScheduler.getInstance()
-            .schedule(new shootOneBlueGarden(autoDrive.getFollower(), hardwareMap, telemetry));
-      } else if (selectedAutoMode == AutoMode.shootOneRedGarden) {
+            .schedule(new shootTwoBlueGarden(autoDrive.getFollower(), hardwareMap, telemetry));
+      } else if (selectedAutoMode == AutoMode.shootTwoRedGarden) {
         CommandScheduler.getInstance()
-            .schedule(new shootOneRedGarden(autoDrive.getFollower(), hardwareMap, telemetry));
+            .schedule(new shootTwoRedGarden(autoDrive.getFollower(), hardwareMap, telemetry));
       } else if (selectedAutoMode == AutoMode.TelemetryCalibrationAuto) {
         CommandScheduler.getInstance()
             .schedule(new TelemetryCalibration(autoDrive.getFollower(), hardwareMap, telemetry));
@@ -195,7 +190,7 @@ public class RobotContainer {
     // NamedCommands.registerCommand(
     // "IntakeOn", new InstantCommand(() -> intake.intake()), "Turn intake on (intake mode)");
     NamedCommands.registerCommand(
-        "IntakeAndStoreCommand",
+        "IntakeCommand",
         () -> CommandScheduler.getInstance().schedule(new IntakeAndStoreCommand(intake, storage)));
     NamedCommands.registerCommand(
         "OuttakeCommand",
@@ -208,9 +203,10 @@ public class RobotContainer {
                     new ParallelCommandGroup(
                         new InstantCommand(() -> intake.stop(), intake),
                         new InstantCommand(() -> storage.stop(), storage))));
-    NamedCommands.registerCommand(
-        "StopOuttake",
-        () -> CommandScheduler.getInstance().schedule(new InstantCommand(outtake::stop, outtake)));
+    // NamedCommands.registerCommand(
+    //     "StopOuttake",
+    //     () -> CommandScheduler.getInstance().schedule(new InstantCommand(outtake::stop,
+    // outtake)));
     NamedCommands.listAllCommands(telemetry);
   }
 

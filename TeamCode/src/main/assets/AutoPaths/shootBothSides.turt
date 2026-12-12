@@ -67,7 +67,8 @@
       "waitBeforeMs": 0,
       "waitAfterMs": 0,
       "waitBeforeName": "",
-      "waitAfterName": ""
+      "waitAfterName": "",
+      "hidden": false
     },
     {
       "id": "mx2k0wws-k7zn1h",
@@ -94,7 +95,8 @@
       "waitAfterMs": 0,
       "waitBeforeName": "",
       "waitAfterName": "",
-      "_linkedName": "ShootPosition"
+      "_linkedName": "ShootPosition",
+      "hidden": false
     }
   ],
   "sequence": [
