@@ -1,7 +1,7 @@
 /* ============================================================= *
  *                 Turtle Tracer — Auto-Generated                *
  *                                                               *
- *  Version: 2.5.1.                                              *
+ *  Version: 2.7.1.                                              *
  *  Copyright (c) 2026 Matthew Allen                             *
  *                                                               *
  *  THIS FILE IS AUTO-GENERATED — DO NOT EDIT MANUALLY.          *
@@ -19,41 +19,38 @@ import com.pedropathing.paths.Path;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.seattlesolvers.solverslib.command.SequentialCommandGroup;
 import com.seattlesolvers.solverslib.pedroCommand.FollowPathCommand;
-import com.turtletracerlib.TurtleTracerReader;
 import java.io.IOException;
 import org.firstinspires.ftc.robotcore.external.Telemetry;
 
-public class leaveBase extends SequentialCommandGroup {
+public class leaveBaseRedLoad extends SequentialCommandGroup {
 
   private final Follower follower;
   private final PoseFactory p = PoseFactory.degrees();
 
   // Poses
   private Pose startPoint;
-  private Pose DriveToShoot;
+  private Pose moveawayfromfrontwallblue;
 
   // Path chains
-  private Path startPointTODriveToShoot;
+  private Path startPointTOmoveawayfromfrontwallblue;
 
-  public leaveBase(final Follower follower, HardwareMap hw, Telemetry telemetry)
+  public leaveBaseRedLoad(final Follower follower, HardwareMap hw, Telemetry telemetry)
       throws IOException {
     this.follower = follower;
 
-    TurtleTracerReader pp = new TurtleTracerReader("leaveBase.turt", hw.appContext);
-
     // Load poses
-    startPoint = pp.get("startPoint");
-    DriveToShoot = pp.get("DriveToShoot");
+    startPoint = p.of(36.000, 134.700, 0);
+    moveawayfromfrontwallblue = p.of(36.000, 113.000, 0);
 
     follower.setPose(startPoint);
 
     buildPaths();
 
-    addCommands(new FollowPathCommand(follower, startPointTODriveToShoot));
+    addCommands(new FollowPathCommand(follower, startPointTOmoveawayfromfrontwallblue));
   }
 
   public void buildPaths() {
-    startPointTODriveToShoot =
-        line(startPoint, DriveToShoot).linear(Math.toRadians(90), Math.toRadians(90));
+    startPointTOmoveawayfromfrontwallblue =
+        line(startPoint, moveawayfromfrontwallblue).linear(Math.toRadians(0), Math.toRadians(0));
   }
 }

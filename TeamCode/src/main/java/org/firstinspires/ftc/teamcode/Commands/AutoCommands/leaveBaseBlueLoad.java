@@ -1,7 +1,7 @@
 /* ============================================================= *
  *                 Turtle Tracer — Auto-Generated                *
  *                                                               *
- *  Version: 2.7.0.                                              *
+ *  Version: 2.7.1.                                              *
  *  Copyright (c) 2026 Matthew Allen                             *
  *                                                               *
  *  THIS FILE IS AUTO-GENERATED — DO NOT EDIT MANUALLY.          *
@@ -19,13 +19,10 @@ import com.pedropathing.paths.Path;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.seattlesolvers.solverslib.command.SequentialCommandGroup;
 import com.seattlesolvers.solverslib.pedroCommand.FollowPathCommand;
-import com.turtletracerlib.TurtleTracerReader;
-import com.turtletracerlib.auto.TurtleAuto;
 import java.io.IOException;
 import org.firstinspires.ftc.robotcore.external.Telemetry;
 
-@TurtleAuto(name = "leaveBaseBackWall")
-public class leaveBaseBackWall extends SequentialCommandGroup {
+public class leaveBaseBlueLoad extends SequentialCommandGroup {
 
   private final Follower follower;
   private final PoseFactory p = PoseFactory.degrees();
@@ -37,15 +34,15 @@ public class leaveBaseBackWall extends SequentialCommandGroup {
   // Path chains
   private Path startPointTOmoveAwayFromWall;
 
-  public leaveBaseBackWall(final Follower follower, HardwareMap hw, Telemetry telemetry)
+  public leaveBaseBackBlueWall(final Follower follower, HardwareMap hw, Telemetry telemetry)
       throws IOException {
     this.follower = follower;
 
-    TurtleTracerReader pp = new TurtleTracerReader("leaveBaseBackWall.turt", hw.appContext);
+    TurtleTracerReader pp = new TurtleTracerReader("leaveBaseBackBlueWall.turt", hw.appContext);
 
     // Load poses
-    startPoint = pp.get("startPoint");
-    moveAwayFromWall = pp.get("moveAwayFromWall");
+    startPoint = p.of(120.000, 9.500, 0);
+    moveAwayFromWall = p.of(120.000, 20.000, 0);
 
     follower.setPose(startPoint);
 

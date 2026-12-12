@@ -1,7 +1,7 @@
 /* ============================================================= *
  *                 Turtle Tracer — Auto-Generated                *
  *                                                               *
- *  Version: 2.7.0.                                              *
+ *  Version: 2.7.1.                                              *
  *  Copyright (c) 2026 Matthew Allen                             *
  *                                                               *
  *  THIS FILE IS AUTO-GENERATED — DO NOT EDIT MANUALLY.          *
@@ -19,13 +19,10 @@ import com.pedropathing.paths.Path;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.seattlesolvers.solverslib.command.SequentialCommandGroup;
 import com.seattlesolvers.solverslib.pedroCommand.FollowPathCommand;
-import com.turtletracerlib.TurtleTracerReader;
-import com.turtletracerlib.auto.TurtleAuto;
 import java.io.IOException;
 import org.firstinspires.ftc.robotcore.external.Telemetry;
 
-@TurtleAuto(name = "leaveBaseFrontWall")
-public class leaveBaseFrontWall extends SequentialCommandGroup {
+public class leaveBaseBlueGarden extends SequentialCommandGroup {
 
   private final Follower follower;
   private final PoseFactory p = PoseFactory.degrees();
@@ -44,8 +41,8 @@ public class leaveBaseFrontWall extends SequentialCommandGroup {
     TurtleTracerReader pp = new TurtleTracerReader("leaveBaseFrontWall.turt", hw.appContext);
 
     // Load poses
-    startPoint = pp.get("startPoint");
-    moveawayfromfrontwallblue = pp.get("moveawayfromfrontwallblue");
+    startPoint = p.of(108.000, 134.700, 0);
+    moveawayfromfrontwallblue = p.of(108.000, 113.000, 0);
 
     follower.setPose(startPoint);
 

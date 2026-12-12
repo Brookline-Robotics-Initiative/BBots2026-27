@@ -1,7 +1,7 @@
 /* ============================================================= *
  *                 Turtle Tracer — Auto-Generated                *
  *                                                               *
- *  Version: 2.5.1.                                              *
+ *  Version: 2.7.1.                                              *
  *  Copyright (c) 2026 Matthew Allen                             *
  *                                                               *
  *  THIS FILE IS AUTO-GENERATED — DO NOT EDIT MANUALLY.          *
@@ -21,7 +21,6 @@ import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.seattlesolvers.solverslib.command.SequentialCommandGroup;
 import com.seattlesolvers.solverslib.command.WaitCommand;
 import com.seattlesolvers.solverslib.pedroCommand.FollowPathCommand;
-import com.turtletracerlib.TurtleTracerReader;
 import java.io.IOException;
 import org.firstinspires.ftc.robotcore.external.Telemetry;
 
@@ -50,17 +49,15 @@ public class hive1 extends SequentialCommandGroup {
   public hive1(final Follower follower, HardwareMap hw, Telemetry telemetry) throws IOException {
     this.follower = follower;
 
-    TurtleTracerReader pp = new TurtleTracerReader("hive1.turt", hw.appContext);
-
     // Load poses
-    startPoint = pp.get("startPoint");
-    DriveToShoot = pp.get("DriveToShoot");
-    IntakeGarden = pp.get("IntakeGarden");
-    IntakeGarden_line1_control1 = pp.get("IntakeGarden_line1_control1");
-    GardenBackUp = pp.get("GardenBackUp");
-    GardenToShoot = pp.get("GardenToShoot");
-    ShootToPark = pp.get("ShootToPark");
-    ShootToPark_line4_control1 = pp.get("ShootToPark_line4_control1");
+    startPoint = p.of(60.000, 9.602, 90);
+    DriveToShoot = p.of(60.000, 34.476, 90);
+    IntakeGarden = p.of(10.750, 13.057, -90);
+    IntakeGarden_line1_control1 = p.of(10.750, 42.373, 0.0);
+    GardenBackUp = p.of(10.750, 34.476, -90);
+    GardenToShoot = p.of(60.000, 34.476, 90);
+    ShootToPark = p.of(13.570, 104.439, 0);
+    ShootToPark_line4_control1 = p.of(9.116, 29.427, 0.0);
 
     follower.setPose(startPoint);
 

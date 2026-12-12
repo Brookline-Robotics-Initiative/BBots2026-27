@@ -1,0 +1,146 @@
+{
+  "version": "2.7.1",
+  "header": {
+    "info": "Created with Turtle Tracer",
+    "copyright": "Copyright 2026 Matthew Allen. Licensed under the Modified Apache License, Version 2.0.",
+    "link": "https://github.com/Mallen220/TurtleTracer"
+  },
+  "startPoint": {
+    "x": 56.421529957815935,
+    "y": 9.906971649581845,
+    "heading": "linear",
+    "locked": false,
+    "startDeg": 0,
+    "endDeg": 0
+  },
+  "lines": [
+    {
+      "id": "line-mvlkoyt9-l6d38v",
+      "name": "DriveToShoot",
+      "endPoint": {
+        "x": 56.421529957815935,
+        "y": 21.49944477598411,
+        "heading": "linear",
+        "startDeg": 0,
+        "endDeg": 0
+      },
+      "controlPoints": [],
+      "color": "#8CD6B8",
+      "eventMarkers": [],
+      "locked": false,
+      "waitBeforeMs": 0,
+      "waitAfterMs": 0,
+      "waitBeforeName": "",
+      "waitAfterName": "",
+      "hidden": false
+    }
+  ],
+  "sequence": [
+    {
+      "kind": "path",
+      "lineId": "line-mvlkoyt9-l6d38v"
+    },
+    {
+      "kind": "rotate",
+      "id": "mxcghcct-hxqn37",
+      "name": "HiveRotate",
+      "degrees": 90,
+      "locked": false,
+      "eventMarkers": []
+    },
+    {
+      "kind": "wait",
+      "id": "mxcgie8p-i6nfju",
+      "name": "OuttakeWait",
+      "durationMs": 2000,
+      "locked": false,
+      "eventMarkers": [
+        {
+          "id": "event-mxcgoy7c-p47ihh",
+          "name": "OuttakeCommand",
+          "type": "parametric",
+          "position": 0.020000000000000018,
+          "time": 3461,
+          "endTime": 3461,
+          "poseX": 63.61,
+          "poseY": 20.86,
+          "poseHeading": 0,
+          "waitId": "mxcgie8p-i6nfju"
+        },
+        {
+          "id": "event-mxcgqhzt-sy2zlm",
+          "name": "StopOuttake",
+          "type": "parametric",
+          "position": 0.5,
+          "time": 3461,
+          "endTime": 3461,
+          "poseX": 63.61,
+          "poseY": 20.86,
+          "poseHeading": 0,
+          "waitId": "mxcgie8p-i6nfju"
+        }
+      ]
+    },
+    {
+      "kind": "rotate",
+      "id": "mxcgyq0j-b6tjga",
+      "name": "RotateToForward",
+      "degrees": 0,
+      "locked": false,
+      "eventMarkers": []
+    }
+  ],
+  "shapes": [
+    {
+      "id": "biobuzz-hive-red",
+      "name": "HiveRedSide",
+      "vertices": [
+        {
+          "x": 46.5,
+          "y": 92
+        },
+        {
+          "x": 46.5,
+          "y": 52
+        },
+        {
+          "x": 49,
+          "y": 52
+        },
+        {
+          "x": 49,
+          "y": 92
+        }
+      ],
+      "color": "#3f3f3f",
+      "fillColor": "#fca5a5",
+      "type": "obstacle"
+    },
+    {
+      "id": "biobuzz-hive-blue",
+      "name": "HiveBlueSide",
+      "vertices": [
+        {
+          "x": 95,
+          "y": 92
+        },
+        {
+          "x": 95,
+          "y": 52
+        },
+        {
+          "x": 97.5,
+          "y": 52
+        },
+        {
+          "x": 97.5,
+          "y": 92
+        }
+      ],
+      "color": "#3f3f3f",
+      "fillColor": "#fca5a5",
+      "type": "obstacle"
+    }
+  ],
+  "extraData": {}
+}
