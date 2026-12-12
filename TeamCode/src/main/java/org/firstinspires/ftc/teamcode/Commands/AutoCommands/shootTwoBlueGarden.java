@@ -27,6 +27,7 @@ import com.turtletracerlib.auto.TurtleAuto;
 import com.turtletracerlib.pathing.ProgressTracker;
 import java.io.IOException;
 import org.firstinspires.ftc.robotcore.external.Telemetry;
+import org.firstinspires.ftc.teamcode.pedroPathing.Constants;
 
 @TurtleAuto(name = "shootTwoBlueGarden")
 public class shootTwoBlueGarden extends SequentialCommandGroup {
@@ -56,8 +57,8 @@ public class shootTwoBlueGarden extends SequentialCommandGroup {
 
     // Load poses
     startPoint = p.of(87.396, 134.026, -90);
-    DriveToShoot = p.of(87.396, 121.358, -90);
-    Left = p.of(112.341, 121.358, -90);
+    DriveToShoot = p.of(87.396, 126.444, -90);
+    Left = p.of(112.341, 126.444, -90);
     Forward = p.of(112.341, 40.275, -90);
     Park = p.of(128.753, 40.275, 180);
 
@@ -82,13 +83,13 @@ public class shootTwoBlueGarden extends SequentialCommandGroup {
                       tracker.registerEvent("IntakeCommand", 0.400);
                       tracker.executeEvent("IntakeCommand");
                     }),
-                new WaitCommand(1200),
+                new WaitCommand(240),
                 new InstantCommand(
                     () -> {
-                      tracker.registerEvent("StopIntake", 0.600);
+                      tracker.registerEvent("StopIntake", 0.440);
                       tracker.executeEvent("StopIntake");
                     }),
-                new WaitCommand(600),
+                new WaitCommand(1560),
                 new InstantCommand(
                     () -> {
                       tracker.registerEvent("OuttakeCommand", 0.700);
@@ -110,8 +111,13 @@ public class shootTwoBlueGarden extends SequentialCommandGroup {
   }
 
   public void buildPaths() {
+    // Max speeds are set through Constants.foresightConfig (Pedro's "Modifying Constants").
+    // If the build fails with "cannot find symbol ... foresightConfig", your Constants class needs
+    // a public static ForesightConfig foresightConfig that your Follower is built from.
     startPointTODriveToShoot =
-        line(startPoint, DriveToShoot).linear(Math.toRadians(-90), Math.toRadians(-90));
+        line(startPoint, DriveToShoot)
+            .linear(Math.toRadians(-90), Math.toRadians(-90))
+            .with(Constants.foresightConfig.maxVelocityConstraint.at(40.0));
 
     DriveToShootTOLeft = line(DriveToShoot, Left).linear(Math.toRadians(-90), Math.toRadians(-90));
 

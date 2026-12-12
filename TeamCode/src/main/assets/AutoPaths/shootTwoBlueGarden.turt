@@ -19,7 +19,7 @@
       "name": "DriveToShoot",
       "endPoint": {
         "x": 87.3962313832686,
-        "y": 121.35818369983153,
+        "y": 126.44358244132376,
         "heading": "linear",
         "startDeg": -90,
         "endDeg": -90
@@ -32,14 +32,15 @@
       "waitAfterMs": 0,
       "waitBeforeName": "",
       "waitAfterName": "",
-      "hidden": false
+      "hidden": false,
+      "maxSpeed": 40
     },
     {
       "id": "line-mxds76hd-cim0r9",
       "name": "Left",
       "endPoint": {
         "x": 112.34108128932836,
-        "y": 121.35818369983153,
+        "y": 126.44358244132376,
         "heading": "linear",
         "startDeg": -90,
         "endDeg": -90
@@ -135,7 +136,7 @@
           "id": "event-mxi3egft-6yoqct",
           "name": "StopIntake",
           "type": "parametric",
-          "position": 0.6000000000000001,
+          "position": 0.43999999999999995,
           "time": 13136,
           "endTime": 13136,
           "poseX": 120.55,

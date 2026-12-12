@@ -97,6 +97,7 @@ public class RobotContainer {
     intake = new Intake(hardwareMap, telemetry);
     outtake = new Outtake(hardwareMap, telemetry);
     storage = new Storage(hardwareMap, telemetry);
+
     // Register subsystems with scheduler
     CommandScheduler.getInstance().registerSubsystem(intake, storage, outtake, drive, autoDrive);
   }
@@ -218,12 +219,8 @@ public class RobotContainer {
     }
 
     if (currentGameMode == gameMode.Auto) {
-      /* FOR PEDROPATHING TUNING:
-            telemetry.addData("Pos x", autoDrive.getFollower().getPose().getX());
-            telemetry.addData("Pos y", autoDrive.getFollower().getPose().getY());
-            telemetry.addData("Heading: ", autoDrive.getFollower().getPose().getHeading());
-      */
-
+      // Set default command
+      outtake.setDefaultCommand(new MaintainOuttakeCommand(outtake));
     }
   }
 }

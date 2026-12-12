@@ -109,4 +109,8 @@ public class Outtake extends SubsystemBase {
   public void stop() {
     outtakeMotor.set(0);
   }
+
+  public void resetEncoder() {
+    outtakeMotor.resetEncoder();
+  }
 }
