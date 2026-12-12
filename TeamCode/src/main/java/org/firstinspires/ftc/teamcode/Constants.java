@@ -47,7 +47,7 @@ public class Constants {
     public static final String STORAGE_ID = "storageMotor";
     public static final double STORAGE_MAX_VELOCITY =
         STORAGE_MOTOR_TYPE.getAchievableMaxTicksPerSecond(); // 2800 aka 6000 rpm
-    public static final double INTAKE_VELOCITY = STORAGE_MAX_VELOCITY * 0.5; // 560 aka 1200 rpm
-    public static final double EXPEL_VELOCITY = STORAGE_MAX_VELOCITY * 0.4; // 560 aka 1200 rpm
+    public static final double INTAKE_VELOCITY = STORAGE_MAX_VELOCITY * 0.6; // 560 aka 1200 rpm
+    public static final double EXPEL_VELOCITY = STORAGE_MAX_VELOCITY * 0.6; // 560 aka 1200 rpm
   }
 }
