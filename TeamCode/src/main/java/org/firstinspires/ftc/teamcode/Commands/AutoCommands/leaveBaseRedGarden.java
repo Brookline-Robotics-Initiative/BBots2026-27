@@ -52,5 +52,7 @@ public class leaveBaseRedGarden extends SequentialCommandGroup {
   public void buildPaths() {
     startPointTOmoveAwayFromWall =
         line(startPoint, moveAwayFromWall).linear(Math.toRadians(0), Math.toRadians(0));
+    startPointTOmoveAwayFromWall =
+        line(startPoint, moveAwayFromWall).linear(Math.toRadians(0), Math.toRadians(0));
   }
 }

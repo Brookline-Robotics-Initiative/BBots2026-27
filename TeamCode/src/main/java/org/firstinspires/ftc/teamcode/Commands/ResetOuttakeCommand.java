@@ -12,6 +12,11 @@ public class ResetOuttakeCommand extends CommandBase {
   }
 
   @Override
+  public void initialize() {
+    outtake.resetPid();
+  }
+
+  @Override
   public void execute() {
     outtake.setPosition();
   }

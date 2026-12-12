@@ -34,9 +34,11 @@ public class leaveBaseBlueGarden extends SequentialCommandGroup {
   // Path chains
   private Path startPointTOmoveawayfromfrontwallblue;
 
-  public leaveBaseBlueGarden(final Follower follower, HardwareMap hw, Telemetry telemetry)
+  public leaveBaseFrontWall(final Follower follower, HardwareMap hw, Telemetry telemetry)
       throws IOException {
     this.follower = follower;
+
+    TurtleTracerReader pp = new TurtleTracerReader("leaveBaseFrontWall.turt", hw.appContext);
 
     // Load poses
     startPoint = p.of(108.000, 134.700, 0);
