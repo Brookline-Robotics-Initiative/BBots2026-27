@@ -22,19 +22,19 @@ public class OuttakeCommand extends CommandBase {
 
   @Override
   public void execute() {
-    if (outtake.isPassed(15)) {
+    if (outtake.isPassed(3)) {
       outtake.stop();
     }
   }
 
   @Override
   public boolean isFinished() {
-    return (outtake.isPassed(20)) || (timer.seconds() >= 2.0);
+    return (outtake.isPassed(5)) || (timer.seconds() >= 2.0);
   }
 
   @Override
   public void end(boolean interrupted) {
     outtake.stop();
-    outtake.resetPid();
+    // outtake.resetPid();
   }
 }

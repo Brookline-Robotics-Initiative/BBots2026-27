@@ -68,7 +68,7 @@ public class Outtake extends SubsystemBase {
     if (!isAtTarget(error)) {
       power += kF * Math.signum(error);
     }
-    outtakeMotor.set(Utils.clamp(power, -0.5, 0.5));
+    outtakeMotor.set(Utils.clamp(power, -0.125, 0.125));
   }
 
   public void resetPid() {

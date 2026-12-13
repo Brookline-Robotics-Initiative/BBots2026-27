@@ -17,18 +17,22 @@ public class RehomeOuttake extends CommandBase {
   @Override
   public void initialize() {
     timer.reset();
+    outtake.stop();
+
     outtake.fall();
     outtake.stop();
   }
 
   @Override
   public boolean isFinished() {
-    return timer.seconds() > 0.5;
+    return timer.seconds() > 3;
   }
 
   @Override
   public void end(boolean interrupted) {
+    outtake.resetPid();
     outtake.stop();
+    outtake.resetPid();
     outtake.resetEncoder();
     outtake.resetPid();
   }

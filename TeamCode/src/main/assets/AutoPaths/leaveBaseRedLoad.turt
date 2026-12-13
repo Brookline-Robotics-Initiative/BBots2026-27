@@ -19,7 +19,7 @@
       "name": "move away from front wall blue",
       "endPoint": {
         "x": 33.293801113174865,
-        "y": 98.06516489333382,
+        "y": 119.10022332405167,
         "heading": "linear",
         "startDeg": -90,
         "endDeg": -90
@@ -38,8 +38,8 @@
       "id": "line-mxdsdtu4-nl8s0b",
       "name": "Park",
       "endPoint": {
-        "x": 12.482342365480923,
-        "y": 98.06516489333382,
+        "x": 12.713496853730572,
+        "y": 119.10022332405167,
         "heading": "linear",
         "startDeg": 0,
         "endDeg": 0
@@ -56,6 +56,13 @@
     }
   ],
   "sequence": [
+    {
+      "kind": "wait",
+      "id": "mxm8nsgw-x7g53r",
+      "name": "",
+      "durationMs": 20000,
+      "locked": false
+    },
     {
       "kind": "path",
       "lineId": "line-mw5nipeg-ottfw2"
