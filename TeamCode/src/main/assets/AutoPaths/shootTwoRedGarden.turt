@@ -60,7 +60,7 @@
       "name": "Forward",
       "endPoint": {
         "x": 21.035058430717864,
-        "y": 103.14886188519326,
+        "y": 93.53555463857559,
         "heading": "linear",
         "startDeg": 0,
         "endDeg": 0
@@ -79,8 +79,8 @@
       "id": "line-mxdrue8e-mgk37f",
       "name": "Park",
       "endPoint": {
-        "x": 14.054626300243994,
-        "y": 103.14886188519326,
+        "x": 13.13000834724541,
+        "y": 93.53555463857559,
         "heading": "linear",
         "startDeg": 0,
         "endDeg": 0

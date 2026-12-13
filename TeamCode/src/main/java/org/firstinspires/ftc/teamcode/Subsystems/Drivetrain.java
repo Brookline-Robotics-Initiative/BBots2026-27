@@ -122,15 +122,12 @@ public class Drivetrain extends SubsystemBase {
   }
 
   public void driveFieldCentric(final GamepadEx Controller) {
-    driveFieldCentric(
-        -Controller.getLeftY() * 0.5,
-        -Controller.getLeftX() * 0.5,
-        -(Controller.getRightX() * 0.5));
+    driveFieldCentric(-Controller.getLeftY(), -Controller.getLeftX(), -(Controller.getRightX()));
   }
 
   public void driveFieldCentric(final double forward, final double strafe, final double rotate) {
 
-    drive.driveFieldCentric(strafe, forward, rotate, revIMU.getRotation2d().getDegrees(), false);
+    drive.driveFieldCentric(strafe, forward, rotate, revIMU.getRotation2d().getDegrees(), true);
   }
 
   public Follower getFollower() {

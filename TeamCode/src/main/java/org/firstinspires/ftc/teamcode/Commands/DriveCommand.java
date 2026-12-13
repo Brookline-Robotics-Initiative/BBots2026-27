@@ -9,7 +9,7 @@ public class DriveCommand extends CommandBase {
   private final Drivetrain drive;
   private final GamepadEx gamepad;
 
-  private final double tolerance = 0.1;
+  private final double tolerance = 0.05;
 
   public DriveCommand(final Drivetrain drive, final GamepadEx gamepad) {
     this.drive = drive;

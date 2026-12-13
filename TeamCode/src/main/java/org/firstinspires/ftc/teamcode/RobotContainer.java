@@ -7,6 +7,7 @@ import com.seattlesolvers.solverslib.command.CommandOpMode;
 import com.seattlesolvers.solverslib.command.CommandScheduler;
 import com.seattlesolvers.solverslib.command.InstantCommand;
 import com.seattlesolvers.solverslib.command.ParallelCommandGroup;
+import com.seattlesolvers.solverslib.command.SequentialCommandGroup;
 import com.seattlesolvers.solverslib.command.button.GamepadButton;
 import com.seattlesolvers.solverslib.gamepad.GamepadEx;
 import com.seattlesolvers.solverslib.gamepad.GamepadKeys;
@@ -107,6 +108,8 @@ public class RobotContainer {
     currentGameMode = gameMode.TeleOp;
     initializeSubsystems();
 
+    outtake.resetPid();
+
     // Default commands
     drive.setDefaultCommand(new DriveCommand(drive, gamepad1));
     outtake.setDefaultCommand(new MaintainOuttakeCommand(outtake));
@@ -143,8 +146,12 @@ public class RobotContainer {
     new GamepadButton(gamepad2, GamepadKeys.Button.A).whenPressed(new OuttakeCommand(outtake));
     // new GamepadButton(gamepad2, GamepadKeys.Button.B).whenPressed(new
     // ResetOuttakeCommand(outtake));
-    // new GamepadButton(gamepad2, GamepadKeys.Button.X)
-    //     .whenPressed(new InstantCommand(outtake::stop, outtake));
+    new GamepadButton(gamepad2, GamepadKeys.Button.X)
+        .whenPressed(
+            new SequentialCommandGroup(
+                new InstantCommand(() -> outtake.stop(), outtake),
+                new InstantCommand(() -> outtake.fall(), outtake),
+                new InstantCommand(() -> outtake.resetPid(), outtake)));
     new GamepadButton(gamepad2, GamepadKeys.Button.DPAD_DOWN)
         .whenPressed(new RehomeOuttake(outtake));
 
@@ -199,7 +206,8 @@ public class RobotContainer {
         () -> CommandScheduler.getInstance().schedule(new IntakeAndStoreCommand(intake, storage)));
     NamedCommands.registerCommand(
         "OuttakeCommand",
-        () -> CommandScheduler.getInstance().schedule(new OuttakeCommand(outtake)));
+        () ->
+            CommandScheduler.getInstance().schedule(new OuttakeCommand(outtake).withTimeout(2000)));
     NamedCommands.registerCommand(
         "StopIntake",
         () ->
