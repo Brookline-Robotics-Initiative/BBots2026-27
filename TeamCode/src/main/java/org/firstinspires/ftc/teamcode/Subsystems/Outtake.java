@@ -22,6 +22,8 @@ public class Outtake extends SubsystemBase {
   private final double kI = 0.05;
   private final double kD = 0.0025;
   private final double kF = 0;
+
+  private int homePos = 0;
   // private boolean isMovingToTarget = false;
 
   public Telemetry telemetry;
@@ -36,6 +38,7 @@ public class Outtake extends SubsystemBase {
             Constants.OuttakeConstants.OUTTAKE_ID,
             Motor.GoBILDA.BARE); // TODO add motor type
     encoder = outtakeMotor.encoder;
+    encoder.overrideResetPos(homePos);
     outtakeMotor.setRunMode(
         Motor.RunMode
             .RawPower); // keep track of the encoder position and do control loop -- control loop
@@ -94,6 +97,7 @@ public class Outtake extends SubsystemBase {
   }
 
   public void shoot() {
+    resetPid();
     lastShootPosition = getPosition();
     outtakeMotor.setVelocity(MAX_VELOCITY);
   }
@@ -108,16 +112,20 @@ public class Outtake extends SubsystemBase {
   }
 
   public void stop() {
+    resetPid();
     outtakeMotor.set(0);
   }
 
   public void resetEncoder() {
+    resetPid();
+    homePos += getPosition();
     outtakeMotor.resetEncoder();
     outtakeMotor.setZeroPowerBehavior(ZeroPowerBehavior.BRAKE);
     lastShootPosition = 0;
   }
 
   public void fall() {
+    resetPid();
     outtakeMotor.setZeroPowerBehavior(ZeroPowerBehavior.FLOAT);
   }
 }

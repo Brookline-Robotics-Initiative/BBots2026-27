@@ -19,7 +19,7 @@
       "name": "moveAwayFromWall",
       "endPoint": {
         "x": 33.10530964842088,
-        "y": 102.10469419947907,
+        "y": 97.01929545798687,
         "heading": "linear",
         "startDeg": 90,
         "endDeg": 90
@@ -38,8 +38,8 @@
       "id": "mxdsbmp0-75w9v0",
       "name": "Left",
       "endPoint": {
-        "x": 13.638371645049439,
-        "y": 102.10469419947907,
+        "x": 14.33,
+        "y": 97.01929545798687,
         "heading": "linear",
         "startDeg": 0,
         "endDeg": 0

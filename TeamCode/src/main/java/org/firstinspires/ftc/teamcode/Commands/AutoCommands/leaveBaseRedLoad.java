@@ -54,14 +54,13 @@ public class leaveBaseRedLoad extends SequentialCommandGroup {
     // Load poses
     startPoint = p.of(33.294, 134.249, -90);
     moveawayfromfrontwallblue = p.of(33.294, 119.100, -90);
-    Park = p.of(12.713, 119.100, 0);
+    Park = p.of(14.332, 119.100, 0);
 
     follower.setPose(startPoint);
 
     buildPaths();
 
     addCommands(
-      new WaitCommand(20000),
       new FollowPathCommand(follower, startPointTOmoveawayfromfrontwallblue),
       new InstantCommand(() -> {
         follower.hold(follower.pose().withHeading(0.000));

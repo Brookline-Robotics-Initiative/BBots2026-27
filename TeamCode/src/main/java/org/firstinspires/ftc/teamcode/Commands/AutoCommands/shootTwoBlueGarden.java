@@ -67,8 +67,8 @@ public class shootTwoBlueGarden extends SequentialCommandGroup {
     startPoint = p.of(87.396, 134.026, -90);
     DriveToShoot = p.of(87.396, 126.444, -90);
     Left = p.of(112.341, 126.444, -90);
-    Forward = p.of(112.341, 45.823, -90);
-    Park = p.of(128.522, 45.823, 180);
+    Forward = p.of(112.341, 50.382, -90);
+    Park = p.of(127.828, 50.382, 180);
 
     follower.setPose(startPoint);
 

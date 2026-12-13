@@ -38,7 +38,7 @@
       "id": "line-mxdsdtu4-nl8s0b",
       "name": "Park",
       "endPoint": {
-        "x": 12.713496853730572,
+        "x": 14.331578271478099,
         "y": 119.10022332405167,
         "heading": "linear",
         "startDeg": 0,
@@ -56,13 +56,6 @@
     }
   ],
   "sequence": [
-    {
-      "kind": "wait",
-      "id": "mxm8nsgw-x7g53r",
-      "name": "",
-      "durationMs": 20000,
-      "locked": false
-    },
     {
       "kind": "path",
       "lineId": "line-mw5nipeg-ottfw2"

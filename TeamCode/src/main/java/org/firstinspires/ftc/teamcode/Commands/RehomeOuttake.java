@@ -17,7 +17,7 @@ public class RehomeOuttake extends CommandBase {
   @Override
   public void initialize() {
     timer.reset();
-    outtake.stop();
+    // outtake.stop();
 
     outtake.fall();
     outtake.stop();
@@ -30,10 +30,10 @@ public class RehomeOuttake extends CommandBase {
 
   @Override
   public void end(boolean interrupted) {
-    outtake.resetPid();
+    // outtake.resetPid();
     outtake.stop();
-    outtake.resetPid();
+    // outtake.resetPid();
     outtake.resetEncoder();
-    outtake.resetPid();
+    // outtake.resetPid();
   }
 }
