@@ -19,7 +19,7 @@
       "name": "move away from front wall blue",
       "endPoint": {
         "x": 110.97198627749547,
-        "y": 40.054247922361455,
+        "y": 47.2200370581005,
         "heading": "linear",
         "startDeg": -90,
         "endDeg": -90
@@ -38,8 +38,8 @@
       "id": "mxdsgbj9-6b9jyi",
       "name": "Park",
       "endPoint": {
-        "x": 129.27096442789264,
-        "y": 40.054247922361455,
+        "x": 128.80865545139335,
+        "y": 47.2200370581005,
         "heading": "linear",
         "startDeg": 180,
         "endDeg": 180

@@ -7,6 +7,7 @@ import com.seattlesolvers.solverslib.command.CommandOpMode;
 import com.seattlesolvers.solverslib.command.CommandScheduler;
 import com.seattlesolvers.solverslib.command.InstantCommand;
 import com.seattlesolvers.solverslib.command.ParallelCommandGroup;
+import com.seattlesolvers.solverslib.command.SequentialCommandGroup;
 import com.seattlesolvers.solverslib.command.button.GamepadButton;
 import com.seattlesolvers.solverslib.gamepad.GamepadEx;
 import com.seattlesolvers.solverslib.gamepad.GamepadKeys;
@@ -28,6 +29,7 @@ import org.firstinspires.ftc.teamcode.Commands.ExpelBothCommand;
 import org.firstinspires.ftc.teamcode.Commands.IntakeAndStoreCommand;
 import org.firstinspires.ftc.teamcode.Commands.MaintainOuttakeCommand;
 import org.firstinspires.ftc.teamcode.Commands.OuttakeCommand;
+import org.firstinspires.ftc.teamcode.Commands.RehomeOuttake;
 import org.firstinspires.ftc.teamcode.Subsystems.Drivetrain;
 import org.firstinspires.ftc.teamcode.Subsystems.Intake;
 import org.firstinspires.ftc.teamcode.Subsystems.Outtake;
@@ -97,6 +99,7 @@ public class RobotContainer {
     intake = new Intake(hardwareMap, telemetry);
     outtake = new Outtake(hardwareMap, telemetry);
     storage = new Storage(hardwareMap, telemetry);
+
     // Register subsystems with scheduler
     CommandScheduler.getInstance().registerSubsystem(intake, storage, outtake, drive, autoDrive);
   }
@@ -104,6 +107,8 @@ public class RobotContainer {
   public void configureTeleOp() {
     currentGameMode = gameMode.TeleOp;
     initializeSubsystems();
+
+    outtake.resetPid();
 
     // Default commands
     drive.setDefaultCommand(new DriveCommand(drive, gamepad1));
@@ -129,20 +134,27 @@ public class RobotContainer {
   private void configureButtonBindings() {
     // Gamepad 1 buttons
     new GamepadButton(gamepad1, GamepadKeys.Button.A)
-        .whenPressed(new IntakeAndStoreCommand(intake, storage));
+        .whenHeld(new IntakeAndStoreCommand(intake, storage));
     new GamepadButton(gamepad1, GamepadKeys.Button.Y)
-        .whenPressed(new ExpelBothCommand(intake, storage));
-    new GamepadButton(gamepad1, GamepadKeys.Button.B)
-        .whenPressed(
-            new ParallelCommandGroup(
-                new InstantCommand(() -> intake.stop(), intake),
-                new InstantCommand(() -> storage.stop(), storage)));
+        .whenHeld(new ExpelBothCommand(intake, storage));
+    // new GamepadButton(gamepad1, GamepadKeys.Button.B)
+    //     .whenPressed(
+    //         new ParallelCommandGroup(
+    //             new InstantCommand(() -> intake.stop(), intake),
+    //             new InstantCommand(() -> storage.stop(), storage)));
     // Gamepad 2 buttons
     new GamepadButton(gamepad2, GamepadKeys.Button.A).whenPressed(new OuttakeCommand(outtake));
     // new GamepadButton(gamepad2, GamepadKeys.Button.B).whenPressed(new
     // ResetOuttakeCommand(outtake));
-    // new GamepadButton(gamepad2, GamepadKeys.Button.X)
-    //     .whenPressed(new InstantCommand(outtake::stop, outtake));
+    new GamepadButton(gamepad2, GamepadKeys.Button.X)
+        .whenPressed(
+            new SequentialCommandGroup(
+                new InstantCommand(() -> outtake.stop(), outtake),
+                new InstantCommand(() -> outtake.fall(), outtake),
+                new InstantCommand(() -> outtake.resetPid(), outtake)));
+    new GamepadButton(gamepad2, GamepadKeys.Button.DPAD_DOWN)
+        .whenPressed(new RehomeOuttake(outtake));
+
     new GamepadButton(gamepad2, GamepadKeys.Button.START)
         .whenPressed(new InstantCommand(() -> drive.resetYaw()));
   }
@@ -194,7 +206,8 @@ public class RobotContainer {
         () -> CommandScheduler.getInstance().schedule(new IntakeAndStoreCommand(intake, storage)));
     NamedCommands.registerCommand(
         "OuttakeCommand",
-        () -> CommandScheduler.getInstance().schedule(new OuttakeCommand(outtake)));
+        () ->
+            CommandScheduler.getInstance().schedule(new OuttakeCommand(outtake).withTimeout(2000)));
     NamedCommands.registerCommand(
         "StopIntake",
         () ->
@@ -218,12 +231,8 @@ public class RobotContainer {
     }
 
     if (currentGameMode == gameMode.Auto) {
-      /* FOR PEDROPATHING TUNING:
-            telemetry.addData("Pos x", autoDrive.getFollower().getPose().getX());
-            telemetry.addData("Pos y", autoDrive.getFollower().getPose().getY());
-            telemetry.addData("Heading: ", autoDrive.getFollower().getPose().getHeading());
-      */
-
+      // Set default command
+      outtake.setDefaultCommand(new MaintainOuttakeCommand(outtake));
     }
   }
 }

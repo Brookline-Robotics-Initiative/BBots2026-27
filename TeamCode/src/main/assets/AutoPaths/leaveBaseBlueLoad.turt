@@ -19,7 +19,7 @@
       "name": "moveAwayFromWall",
       "endPoint": {
         "x": 110.75382047001413,
-        "y": 28.87192940615311,
+        "y": 24.479994129409835,
         "heading": "linear",
         "startDeg": 90,
         "endDeg": 90
@@ -38,8 +38,8 @@
       "id": "mxdserck-5yfv7u",
       "name": "Park",
       "endPoint": {
-        "x": 129.09515859766276,
-        "y": 28.87192940615311,
+        "x": 127.47707717991526,
+        "y": 24.479994129409835,
         "heading": "linear",
         "startDeg": 180,
         "endDeg": 180

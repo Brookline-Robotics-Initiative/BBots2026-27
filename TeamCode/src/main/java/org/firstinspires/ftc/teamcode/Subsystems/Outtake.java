@@ -4,6 +4,7 @@ import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.seattlesolvers.solverslib.command.SubsystemBase;
 import com.seattlesolvers.solverslib.controller.PIDFController;
 import com.seattlesolvers.solverslib.hardware.motors.Motor;
+import com.seattlesolvers.solverslib.hardware.motors.Motor.ZeroPowerBehavior;
 import com.seattlesolvers.solverslib.hardware.motors.MotorEx;
 import org.firstinspires.ftc.robotcore.external.Telemetry;
 import org.firstinspires.ftc.teamcode.Constants;
@@ -21,6 +22,8 @@ public class Outtake extends SubsystemBase {
   private final double kI = 0.05;
   private final double kD = 0.0025;
   private final double kF = 0;
+
+  private int homePos = 0;
   // private boolean isMovingToTarget = false;
 
   public Telemetry telemetry;
@@ -35,6 +38,7 @@ public class Outtake extends SubsystemBase {
             Constants.OuttakeConstants.OUTTAKE_ID,
             Motor.GoBILDA.BARE); // TODO add motor type
     encoder = outtakeMotor.encoder;
+    encoder.overrideResetPos(homePos);
     outtakeMotor.setRunMode(
         Motor.RunMode
             .RawPower); // keep track of the encoder position and do control loop -- control loop
@@ -67,7 +71,7 @@ public class Outtake extends SubsystemBase {
     if (!isAtTarget(error)) {
       power += kF * Math.signum(error);
     }
-    outtakeMotor.set(Utils.clamp(power, -1, 1));
+    outtakeMotor.set(Utils.clamp(power, -0.125, 0.125));
   }
 
   public void resetPid() {
@@ -93,6 +97,7 @@ public class Outtake extends SubsystemBase {
   }
 
   public void shoot() {
+    resetPid();
     lastShootPosition = getPosition();
     outtakeMotor.setVelocity(MAX_VELOCITY);
   }
@@ -107,6 +112,20 @@ public class Outtake extends SubsystemBase {
   }
 
   public void stop() {
+    resetPid();
     outtakeMotor.set(0);
+  }
+
+  public void resetEncoder() {
+    resetPid();
+    homePos += getPosition();
+    outtakeMotor.resetEncoder();
+    outtakeMotor.setZeroPowerBehavior(ZeroPowerBehavior.BRAKE);
+    lastShootPosition = 0;
+  }
+
+  public void fall() {
+    resetPid();
+    outtakeMotor.setZeroPowerBehavior(ZeroPowerBehavior.FLOAT);
   }
 }

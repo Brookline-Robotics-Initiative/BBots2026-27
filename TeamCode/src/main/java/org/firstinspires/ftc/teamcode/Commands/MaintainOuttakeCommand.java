@@ -1,6 +1,7 @@
 package org.firstinspires.ftc.teamcode.Commands;
 
 import com.seattlesolvers.solverslib.command.CommandBase;
+import com.seattlesolvers.solverslib.command.Robot;
 import org.firstinspires.ftc.teamcode.Subsystems.Outtake;
 
 public class MaintainOuttakeCommand extends CommandBase {
@@ -19,7 +20,9 @@ public class MaintainOuttakeCommand extends CommandBase {
 
   @Override
   public void execute() {
-    outtake.setPosition();
+    if (!Robot.isDisabled) {
+      outtake.setPosition();
+    }
   }
 
   @Override
