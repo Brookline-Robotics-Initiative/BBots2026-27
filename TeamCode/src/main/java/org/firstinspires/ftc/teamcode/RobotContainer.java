@@ -38,7 +38,6 @@ import org.firstinspires.ftc.teamcode.Subsystems.Storage;
 public class RobotContainer {
   // Subsystems
   private Drivetrain drive;
-  private Drivetrain autoDrive;
   private Outtake outtake;
   private Intake intake;
   private Storage storage;
@@ -72,6 +71,11 @@ public class RobotContainer {
     TelemetryCalibrationAuto;
   }
 
+  public enum Hive {
+    GardenHive,
+    ParkHive,
+  }
+
   private AutoMode currentAuto;
 
   public RobotContainer(
@@ -95,13 +99,12 @@ public class RobotContainer {
     //    pinpoint = new PinpointLocalizer(hardwareMap, new PinpointConfig()); FIXME: This isn't
     // being implemented
     drive = new Drivetrain(hardwareMap, telemetry, currentGameMode);
-    autoDrive = new Drivetrain(hardwareMap, telemetry, currentGameMode);
     intake = new Intake(hardwareMap, telemetry);
     outtake = new Outtake(hardwareMap, telemetry);
     storage = new Storage(hardwareMap, telemetry);
 
     // Register subsystems with scheduler
-    CommandScheduler.getInstance().registerSubsystem(intake, storage, outtake, drive, autoDrive);
+    CommandScheduler.getInstance().registerSubsystem(intake, storage, outtake, drive);
   }
 
   public void configureTeleOp() {
@@ -168,25 +171,25 @@ public class RobotContainer {
         CommandScheduler.getInstance().schedule(new InstantCommand());
       } else if (selectedAutoMode == AutoMode.leaveBaseBlueGarden) {
         CommandScheduler.getInstance()
-            .schedule(new leaveBaseBlueGarden(autoDrive.getFollower(), hardwareMap, telemetry));
+            .schedule(new leaveBaseBlueGarden(drive.getFollower(), hardwareMap, telemetry));
       } else if (selectedAutoMode == AutoMode.leaveBaseBlueLoad) {
         CommandScheduler.getInstance()
-            .schedule(new leaveBaseBlueLoad(autoDrive.getFollower(), hardwareMap, telemetry));
+            .schedule(new leaveBaseBlueLoad(drive.getFollower(), hardwareMap, telemetry));
       } else if (selectedAutoMode == AutoMode.leaveBaseRedGarden) {
         CommandScheduler.getInstance()
-            .schedule(new leaveBaseRedGarden(autoDrive.getFollower(), hardwareMap, telemetry));
+            .schedule(new leaveBaseRedGarden(drive.getFollower(), hardwareMap, telemetry));
       } else if (selectedAutoMode == AutoMode.leaveBaseRedLoad) {
         CommandScheduler.getInstance()
-            .schedule(new leaveBaseRedLoad(autoDrive.getFollower(), hardwareMap, telemetry));
+            .schedule(new leaveBaseRedLoad(drive.getFollower(), hardwareMap, telemetry));
       } else if (selectedAutoMode == AutoMode.shootTwoBlueGarden) {
         CommandScheduler.getInstance()
-            .schedule(new shootTwoBlueGarden(autoDrive.getFollower(), hardwareMap, telemetry));
+            .schedule(new shootTwoBlueGarden(drive.getFollower(), hardwareMap, telemetry));
       } else if (selectedAutoMode == AutoMode.shootTwoRedGarden) {
         CommandScheduler.getInstance()
-            .schedule(new shootTwoRedGarden(autoDrive.getFollower(), hardwareMap, telemetry));
+            .schedule(new shootTwoRedGarden(drive.getFollower(), hardwareMap, telemetry));
       } else if (selectedAutoMode == AutoMode.TelemetryCalibrationAuto) {
         CommandScheduler.getInstance()
-            .schedule(new TelemetryCalibration(autoDrive.getFollower(), hardwareMap, telemetry));
+            .schedule(new TelemetryCalibration(drive.getFollower(), hardwareMap, telemetry));
       }
     } catch (final IOException error) {
       telemetry.addLine("A critical IOException error has occurred. Doing nothing. ");

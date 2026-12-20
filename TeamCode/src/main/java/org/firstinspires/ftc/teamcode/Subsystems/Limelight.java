@@ -17,9 +17,51 @@ public class Limelight extends SubsystemBase {
     limelight.start();
   }
 
+  public enum Pipeline {
+    BLUE_HIVE_LOAD,
+    BLUE_HIVE_GARDEN,
+    RED_HIVE_LOAD,
+    RED_HIVE_GARDEN
+  }
+
   @Override
   public void periodic() {
     latestResult = limelight.getLatestResult();
+  }
+
+  public Pipeline getPipeline() {
+    switch (limelight.getStatus().getPipelineIndex()) {
+      case 9:
+        return Pipeline.BLUE_HIVE_LOAD;
+      case 8:
+        return Pipeline.BLUE_HIVE_GARDEN;
+      case 7:
+        return Pipeline.RED_HIVE_LOAD;
+      case 6:
+        return Pipeline.RED_HIVE_GARDEN;
+      default:
+        return Pipeline.BLUE_HIVE_LOAD;
+    }
+  }
+
+  public void switchPipeline(Pipeline pipeline) {
+    int n = 0;
+
+    switch (pipeline) {
+      case BLUE_HIVE_LOAD:
+        n = 9;
+        break;
+      case BLUE_HIVE_GARDEN:
+        n = 8;
+        break;
+      case RED_HIVE_LOAD:
+        n = 7;
+        break;
+      case RED_HIVE_GARDEN:
+        n = 6;
+        break;
+    }
+    limelight.pipelineSwitch(n);
   }
 
   public double getDistance() {
